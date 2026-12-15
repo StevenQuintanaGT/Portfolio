@@ -28,9 +28,9 @@ const terminalData = {
   about: [t('about.p1'), t('about.p2'), t('about.languages')],
   experience: getExperience(lang),
   skills: [
+    { title: t('skills.cloud'), items: skills.cloud },
     { title: t('skills.security'), items: [...skills.security, t('skills.ipv4')] },
     { title: t('skills.systems'), items: skills.systems },
-    { title: t('skills.cloud'), items: skills.cloud },
   ],
   projects: projects.map(({ data }) => ({
     title: data.title,
@@ -74,7 +74,7 @@ const terminalData = {
 const terminalJson = JSON.stringify(terminalData).replace(/</g, '\\u003c');
 
 const [givenName, ...familyName] = site.name.split(' ');
-const toolkit = ['Linux', ...skills.security, 'Docker', 'GitHub', 'Cloudflare', 'AWS'];
+const toolkit = ['Linux', 'Nmap', 'Docker', 'GitHub', 'Cloudflare', 'AWS'];
 ---
 
 <section class="hero">

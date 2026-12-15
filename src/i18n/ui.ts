@@ -12,9 +12,9 @@ export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'meta.title': 'Steven Quintana — Cybersecurity · Networking · Cloud',
+    'meta.title': 'Steven Quintana — Cybersecurity · Cloud',
     'meta.description':
-      'Steven Quintana is a computer technician in Guatemala focused on cybersecurity, networking and cloud. He has completed his Information Systems Engineering coursework.',
+      'Steven Quintana is an Information Systems Engineering graduate (coursework completed) based in Guatemala, focused on cloud infrastructure and cybersecurity.',
 
     'nav.label': 'Main navigation',
     'nav.home': 'Steven Quintana — Home',
@@ -28,8 +28,9 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.switch': 'Ver en español',
 
-    'hero.role': 'Cybersecurity · Networking · Cloud',
-    'hero.tagline': 'Computer technician based in Guatemala. I’ve completed my Information Systems Engineering coursework.',
+    'hero.role': 'Cybersecurity · Cloud',
+    'hero.tagline':
+      'Information Systems Engineering graduate (coursework completed) based in Guatemala, focused on cloud infrastructure and cybersecurity.',
     'hero.cta.projects': 'View projects',
     'hero.cta.contact': 'Contact',
     'hero.status': 'Open to work',
@@ -83,11 +84,11 @@ export const ui = {
     'term.switching': 'Switching to Spanish…',
 
     'about.p1':
-      'I completed the coursework for Information Systems Engineering and Computer Science at Universidad Mariano Gálvez de Guatemala (Jutiapa campus), and I am starting a Master’s in Information Security in 2027.',
+      "I completed the coursework for Information Systems Engineering and Computer Science at Universidad Mariano Gálvez de Guatemala (Jutiapa campus), and I am starting a Master's in Information Security in 2027.",
     'about.p2':
-      'I work with Linux, Nmap and Docker. I use AWS and Cloudflare, and manage the DNS, email routing and hosting for this portfolio.',
+      'I work with Linux, Docker, and Nmap, and build on AWS and Cloudflare—managing DNS, Zero Trust access, email routing, and web hardening for my own projects.',
 
-    'skills.security': 'Security & networking',
+    'skills.security': 'Security & fundamentals',
     'skills.systems': 'Systems & infrastructure',
     'skills.cloud': 'Cloud',
     'skills.ipv4': 'IPv4 subnetting',
@@ -117,10 +118,9 @@ export const ui = {
     'certs.status.preparing': 'in preparation',
     'certs.status.accepted': 'accepted',
     'certs.nse.expiry': 'Expires in November 2028',
-    'certs.itn.scholarship': 'Instituto RED scholarship',
     'certs.irsi.name': 'Cybersecurity training scholarship',
 
-    'contact.text': 'I’m looking for a role in cybersecurity, networking, or cloud infrastructure.',
+    'contact.text': 'Open to IT opportunities, with a focus on systems, cloud infrastructure, or cybersecurity.',
     'contact.copy': 'Copy email',
     'contact.copied': 'Email copied',
     'contact.copyFailed': 'Could not copy',
@@ -163,9 +163,9 @@ export const ui = {
     'notFound.blog': 'Explore the blog',
   },
   es: {
-    'meta.title': 'Steven Quintana — Ciberseguridad · Redes · Cloud',
+    'meta.title': 'Steven Quintana — Ciberseguridad · Nube',
     'meta.description':
-      'Steven Quintana, técnico en computación con pensum cerrado en Ingeniería en Sistemas de Información y enfoque en ciberseguridad, redes y nube.',
+      'Steven Quintana, egresado de Ingeniería en Sistemas (pénsum cerrado) en Guatemala, enfocado en infraestructura en la nube y ciberseguridad.',
 
     'nav.label': 'Navegación principal',
     'nav.home': 'Steven Quintana — Inicio',
@@ -179,8 +179,9 @@ export const ui = {
     'nav.menu': 'Menú',
     'nav.switch': 'View in English',
 
-    'hero.role': 'Ciberseguridad · Redes · Cloud',
-    'hero.tagline': 'Técnico en computación con pensum cerrado en Ingeniería en Sistemas de Información.',
+    'hero.role': 'Ciberseguridad · Nube',
+    'hero.tagline':
+      'Egresado de Ingeniería en Sistemas (pénsum cerrado) en Guatemala, enfocado en infraestructura en la nube y ciberseguridad.',
     'hero.cta.projects': 'Ver proyectos',
     'hero.cta.contact': 'Contactar',
     'hero.status': 'Disponible para trabajar',
@@ -234,13 +235,13 @@ export const ui = {
     'term.switching': 'Cambiando a inglés…',
 
     'about.p1':
-      'Cerré el pensum de Ingeniería en Sistemas de Información y Ciencias de la Computación en la Universidad Mariano Gálvez de Guatemala, campus Jutiapa, y en 2027 inicio la Maestría en Seguridad Informática.',
+      'Cerré pénsum en Ingeniería en Sistemas de Información y Ciencias de la Computación en la Universidad Mariano Gálvez de Guatemala (campus Jutiapa), y en 2027 iniciaré la Maestría en Seguridad de la Información.',
     'about.p2':
-      'Trabajo con Linux, Nmap y Docker. Uso AWS y Cloudflare, y administro el DNS, el enrutamiento de correo y el alojamiento de este portafolio.',
+      'Trabajo con Linux, Docker y Nmap, y construyo sobre AWS y Cloudflare: gestiono DNS, acceso Zero Trust, enrutamiento de correo y hardening web en mis propios proyectos.',
 
-    'skills.security': 'Seguridad y redes',
+    'skills.security': 'Seguridad y fundamentos',
     'skills.systems': 'Sistemas e infraestructura',
-    'skills.cloud': 'Cloud',
+    'skills.cloud': 'Nube',
     'skills.ipv4': 'Subnetting IPv4',
     'skills.dnsGuide': 'Guía para configurar DNS en un router',
 
@@ -268,10 +269,9 @@ export const ui = {
     'certs.status.preparing': 'en preparación',
     'certs.status.accepted': 'aceptada',
     'certs.nse.expiry': 'Vence en noviembre de 2028',
-    'certs.itn.scholarship': 'Beca de Instituto RED',
     'certs.irsi.name': 'Beca de formación en ciberseguridad',
 
-    'contact.text': 'Busco un puesto en ciberseguridad, redes o infraestructura en la nube.',
+    'contact.text': 'Abierto a oportunidades en TI, con enfoque en sistemas, infraestructura en la nube o ciberseguridad.',
     'contact.copy': 'Copiar correo',
     'contact.copied': 'Correo copiado',
     'contact.copyFailed': 'No se pudo copiar',
@@ -323,8 +323,6 @@ export function useTranslations(lang: Lang) {
 
 // Skills are tool names, so they are the same in both languages.
 export const skills = {
-  security: ['Nmap', 'Cisco Packet Tracer'],
-  systems: ['Linux (Ubuntu, Fedora, Arch)', 'Windows Server', 'Bash', 'Docker', 'Git & GitHub'],
   cloud: [
     'Cloudflare Pages',
     'Cloudflare Workers',
@@ -333,6 +331,8 @@ export const skills = {
     'Cloudflare Email Routing',
     'AWS',
   ],
+  security: ['Nmap', 'Web Hardening (CSP, HSTS, security.txt)', 'DNS'],
+  systems: ['Linux (Ubuntu, Fedora, Arch)', 'Windows Server', 'Bash', 'Docker', 'Git & GitHub'],
 } as const;
 
 export function getExperience(lang: Lang) {
@@ -378,13 +378,6 @@ export function getCredentials(lang: Lang) {
       },
     ],
     training: [
-      {
-        name: 'CCNA 1: Introduction to Networks (ITN)',
-        issuer: 'Cisco Networking Academy',
-        label: t('certs.status.progress'),
-        status: 'progress',
-        detail: t('certs.itn.scholarship'),
-      },
       {
         name: 'AWS Certified Cloud Practitioner',
         issuer: 'AWS',

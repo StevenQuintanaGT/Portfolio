@@ -20,12 +20,13 @@ function projectLink(slug: string) {
 }
 
 const groups: {
-  id: 'security' | 'systems' | 'cloud';
+  id: 'cloud' | 'security' | 'systems';
   title: string;
   items: readonly string[];
   icon: IconName;
   related?: { href: string; title: string };
 }[] = [
+  { id: 'cloud', title: t('skills.cloud'), items: skills.cloud, icon: 'cloud', related: projectLink('domain-email') },
   {
     id: 'security',
     title: t('skills.security'),
@@ -34,7 +35,6 @@ const groups: {
     related: dnsGuide && { href: postUrl(lang, dnsGuide), title: t('skills.dnsGuide') },
   },
   { id: 'systems', title: t('skills.systems'), items: skills.systems, icon: 'server', related: projectLink('hypr-dotfiles') },
-  { id: 'cloud', title: t('skills.cloud'), items: skills.cloud, icon: 'cloud', related: projectLink('domain-email') },
 ];
 ---
 
