@@ -118,6 +118,7 @@ export const ui = {
     'certs.status.preparing': 'in preparation',
     'certs.status.accepted': 'accepted',
     'certs.nse.expiry': 'Expires in November 2028',
+    'certs.nse2.expiry': 'Expires in December 2028',
     'certs.irsi.name': 'Cybersecurity training scholarship',
 
     'contact.text': 'Open to IT opportunities, with a focus on systems, cloud infrastructure, or cybersecurity.',
@@ -269,6 +270,7 @@ export const ui = {
     'certs.status.preparing': 'en preparación',
     'certs.status.accepted': 'aceptada',
     'certs.nse.expiry': 'Vence en noviembre de 2028',
+    'certs.nse2.expiry': 'Vence en diciembre de 2028',
     'certs.irsi.name': 'Beca de formación en ciberseguridad',
 
     'contact.text': 'Abierto a oportunidades en TI, con enfoque en sistemas, infraestructura en la nube o ciberseguridad.',
@@ -355,6 +357,13 @@ export function getCredentials(lang: Lang) {
   const t = useTranslations(lang);
   return {
     earned: [
+      {
+        name: 'Fortinet NSE 2 Certified in Cybersecurity',
+        issuer: 'Fortinet',
+        label: t('certs.status.done'),
+        status: 'done',
+        detail: t('certs.nse2.expiry'),
+      },
       {
         name: 'Fortinet NSE 1 Certified in Cybersecurity',
         issuer: 'Fortinet',
