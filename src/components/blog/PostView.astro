@@ -1,10 +1,9 @@
 ---
-// A single article, used by /blog/<slug> and /es/blog/<slug>
+// Vista de lectura editorial para un artículo (/blog/<slug> y /es/blog/<slug>)
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../Nav.astro';
 import Footer from '../Footer.astro';
-import Icon from '../Icon.astro';
 import PostMeta from './PostMeta.astro';
 import TagList from './TagList.astro';
 import { blogUrl, getPosts, postUrl, type Post } from '../../lib/blog';
@@ -47,12 +46,12 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     <article class:list={['post', { 'post-with-toc': sections.length > 1 }]} lang={post.data.lang}>
       <header class="post-header">
         <a class="crumb" href={blogUrl(lang)}>
-          <Icon name="arrow-left" size={14} />
-          <span>{t('nav.blog')}</span>
+          <span aria-hidden="true">←</span>
+          <span>{t('blog.back')}</span>
         </a>
+        <PostMeta lang={lang} post={post} />
         <h1>{title}</h1>
         {description && <p class="dek">{description}</p>}
-        <PostMeta lang={lang} post={post} />
         <TagList lang={lang} tags={tags} />
       </header>
 
@@ -63,7 +62,11 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
             <nav aria-label={t('blog.onThisPage')}>
               <ol>
                 {sections.map(({ slug, text }) => (
-                  <li><a href={`#${encodeURIComponent(slug)}`} lang={post.data.lang}>{text}</a></li>
+                  <li>
+                    <a href={`#${encodeURIComponent(slug)}`} lang={post.data.lang}>
+                      {text}
+                    </a>
+                  </li>
                 ))}
               </ol>
             </nav>
@@ -72,13 +75,17 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
       )}
 
       <div class="post-flow">
-        <div class="prose" data-post-reading data-controls-lang={lang}
+        <div
+          class="prose"
+          data-post-reading
+          data-controls-lang={lang}
           data-copy={t('blog.copyCode')}
           data-copied={t('blog.codeCopied')}
           data-copy-failed={t('blog.copyFailed')}
           data-enlarge={t('blog.enlargeImage')}
           data-enlarge-label={t('blog.enlargeLabel')}
-          data-scroll-table={t('blog.scrollTable')}>
+          data-scroll-table={t('blog.scrollTable')}
+        >
           <Content />
         </div>
 
@@ -86,38 +93,36 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
           {(newerPost || olderPost) && (
             <nav class="post-pager" aria-label={t('blog.more')}>
               {newerPost ? (
-                <a class="panel pager-link" href={postUrl(lang, newerPost)}>
-                  <span class="pager-label">
-                    <Icon name="arrow-left" size={14} />
-                    {t('blog.prev')}
-                  </span>
+                <a class="pager-link" href={postUrl(lang, newerPost)}>
+                  <span class="pager-label">← {t('blog.prev')}</span>
                   <strong lang={newerPost.data.lang}>{newerPost.data.title}</strong>
                 </a>
               ) : (
                 <div aria-hidden="true"></div>
               )}
               {olderPost && (
-                <a class="panel pager-link pager-next" href={postUrl(lang, olderPost)}>
-                  <span class="pager-label">
-                    {t('blog.next')}
-                    <Icon name="arrow-right" size={14} />
-                  </span>
+                <a class="pager-link pager-next" href={postUrl(lang, olderPost)}>
+                  <span class="pager-label">{t('blog.next')} →</span>
                   <strong lang={olderPost.data.lang}>{olderPost.data.title}</strong>
                 </a>
               )}
             </nav>
           )}
           <a class="btn" href={blogUrl(lang)}>
-            <Icon name="arrow-left" size={15} />
-            {t('blog.back')}
+            ← {t('blog.back')}
           </a>
         </footer>
       </div>
     </article>
+
     <dialog class="image-viewer" aria-label={t('blog.imageView')} data-image-viewer>
       <div class="viewer-controls">
-        <button class="btn btn-sm" type="button" data-image-size aria-pressed="false">{t('blog.originalImage')}</button>
-        <button class="btn btn-sm" type="button" data-image-close autofocus>{t('blog.closeImage')}</button>
+        <button class="btn btn-sm" type="button" data-image-size aria-pressed="false">
+          {t('blog.originalImage')}
+        </button>
+        <button class="btn btn-sm" type="button" data-image-close autofocus>
+          {t('blog.closeImage')}
+        </button>
       </div>
       <div class="viewer-body" data-image-body></div>
     </dialog>
@@ -133,7 +138,7 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
 <style>
   .post {
     margin-inline: auto;
-    padding: clamp(32px, 5vw, 72px) 0 60px;
+    padding: clamp(40px, 6vw, 76px) 0 clamp(60px, 8vw, 96px);
   }
 
   .post-header,
@@ -141,66 +146,66 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   .post-sidebar {
     width: 100%;
     min-width: 0;
-    max-width: 45rem;
+    max-width: var(--reading-max);
     margin-inline: auto;
   }
 
   .post-header {
     display: grid;
-    gap: 14px;
-    margin-bottom: clamp(24px, 4vw, 42px);
-    padding-bottom: clamp(22px, 3vw, 32px);
-    border-bottom: 1px solid var(--line);
+    gap: 16px;
+    margin-bottom: clamp(32px, 4.5vw, 48px);
+    padding-bottom: clamp(24px, 3.5vw, 34px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .crumb {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     justify-self: start;
-    padding: 5px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgb(10 15 25 / 0.72);
+    margin-bottom: 6px;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--ink);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
     text-decoration: none;
-    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
   }
 
   .crumb:hover {
-    border-color: rgb(167 139 250 / 0.45);
-    background: rgb(167 139 250 / 0.1);
-    color: var(--ink-strong);
+    color: var(--accent);
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 4.5vw, 3.7rem);
-    line-height: 1.08;
-    letter-spacing: -0.052em;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
     text-wrap: pretty;
   }
 
   .dek {
     margin: 0;
-    color: var(--ink);
-    font-size: clamp(1.05rem, 1.7vw, 1.23rem);
-    line-height: 1.58;
+    max-width: none;
+    color: var(--text-secondary);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    line-height: 1.55;
     text-wrap: pretty;
   }
 
   .post-sidebar {
-    margin-bottom: 25px;
+    margin-bottom: 32px;
   }
 
   .post-toc {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: rgb(10 15 25 / 0.82);
-    box-shadow: inset 0 1px 0 rgb(248 250 252 / 0.045), 0 12px 28px rgb(0 0 0 / 0.22);
-    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    background: var(--bg-surface);
   }
 
   .post-toc summary {
@@ -208,34 +213,39 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-height: 44px;
-    padding: 10px 15px;
-    border-radius: var(--radius-lg);
-    color: var(--ink-strong);
-    font-size: 0.9rem;
-    font-weight: 600;
+    min-height: 40px;
+    padding: 8px 14px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     list-style: none;
     cursor: pointer;
   }
 
-  .post-toc summary::-webkit-details-marker { display: none; }
+  .post-toc summary::-webkit-details-marker {
+    display: none;
+  }
 
   .post-toc summary::after {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-right: 1px solid currentColor;
     border-bottom: 1px solid currentColor;
-    color: var(--accent);
     content: '';
     transform: rotate(45deg) translate(-2px, -2px);
   }
 
-  .post-toc[open] summary::after { transform: rotate(225deg); }
+  .post-toc[open] summary::after {
+    transform: rotate(225deg);
+  }
 
   .post-toc nav {
-    max-height: min(56dvh, 31rem);
+    max-height: min(56dvh, 30rem);
     overflow: auto;
-    padding: 2px 9px 10px;
+    padding: 4px 10px 12px;
+    border-top: 1px solid var(--border-subtle);
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
@@ -251,68 +261,86 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   .post-toc a {
     display: block;
     padding: 6px 8px 6px 10px;
-    border-inline-start: 2px solid transparent;
-    border-radius: var(--radius-sm);
-    color: var(--ink);
-    font-size: 0.875rem;
+    border-inline-start: 1px solid transparent;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 300;
     line-height: 1.45;
     text-decoration: none;
     overflow-wrap: anywhere;
   }
 
-  .post-toc a:focus-visible { outline-offset: -2px; }
-
   .post-toc a:hover,
   .post-toc a[aria-current='location'] {
     border-inline-start-color: var(--accent);
-    background: rgb(167 139 250 / 0.09);
-    color: var(--ink-strong);
+    color: var(--accent);
   }
 
-  @media (min-width: 960px) {
+  @media (min-width: 1040px) {
     .post-with-toc {
       display: grid;
-      grid-template-columns: minmax(0, 45rem) minmax(12rem, 16rem);
-      column-gap: clamp(26px, 4vw, 64px);
+      grid-template-columns: minmax(0, var(--reading-max)) minmax(12rem, 15rem);
+      column-gap: clamp(32px, 4.5vw, 64px);
       justify-content: center;
     }
 
-    .post-with-toc .post-header { grid-area: 1 / 1; }
-    .post-with-toc .post-flow { grid-area: 2 / 1; }
+    .post-with-toc .post-header {
+      grid-area: 1 / 1;
+      margin-inline: 0;
+    }
+
+    .post-with-toc .post-flow {
+      grid-area: 2 / 1;
+      margin-inline: 0;
+    }
 
     .post-sidebar {
       position: sticky;
-      top: 96px;
+      top: 90px;
       grid-area: 1 / 2 / 3 / 3;
       align-self: start;
-      margin: 34px 0 0;
+      margin: 28px 0 0;
     }
 
-    .post-toc nav { max-height: min(calc(100dvh - 182px), 36rem); }
+    .post-toc {
+      border: 0;
+      border-inline-start: 1px solid var(--border-subtle);
+      background: transparent;
+    }
+
+    .post-toc summary {
+      padding-inline: 14px 0;
+    }
+
+    .post-toc nav {
+      border-top: 0;
+      padding: 4px 0 8px 6px;
+      max-height: min(calc(100dvh - 160px), 34rem);
+    }
   }
 
   .image-viewer {
-    width: min(1080px, calc(100% - 22px));
+    width: min(1080px, calc(100% - 24px));
     max-width: none;
     max-height: calc(100dvh - 24px);
-    padding: clamp(10px, 2vw, 20px);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    background: var(--surface-deep);
-    color: var(--ink);
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
   }
 
-  .image-viewer::backdrop { background: rgb(4 6 13 / 0.85); }
+  .image-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+  }
 
   .viewer-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     justify-content: flex-end;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
-
-  .viewer-controls button { cursor: pointer; }
 
   .viewer-controls button[aria-pressed='true'] {
     border-color: var(--accent);
@@ -323,11 +351,6 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     max-height: calc(100dvh - 135px);
     overflow: auto;
     overscroll-behavior: contain;
-  }
-
-  .viewer-body:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
   }
 
   .viewer-body :global(img) {
@@ -344,16 +367,16 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
 
   .post-footer {
     display: grid;
-    gap: 24px;
+    gap: 28px;
     justify-items: start;
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .post-pager {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     width: 100%;
   }
 
@@ -366,14 +389,18 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   .pager-link {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    background: transparent;
     text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
   }
 
   .pager-link:hover {
-    border-color: rgb(167 139 250 / 0.48);
+    border-color: var(--border-strong);
+    background: var(--bg-surface-hover);
   }
 
   .pager-next {
@@ -382,18 +409,19 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   }
 
   .pager-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--accent-2);
-    font: 0.75rem/1.4 var(--font-mono);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
   }
 
   .pager-link strong {
-    color: var(--ink-strong);
-    font-family: var(--font-display);
-    font-size: 0.98rem;
-    line-height: 1.35;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.32;
+    color: var(--text-primary);
   }
 
   .pager-link:hover strong {

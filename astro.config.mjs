@@ -31,8 +31,8 @@ export default defineConfig({
     // Mermaid blocks are drawn as diagrams in the browser (src/scripts/mermaid.ts), not highlighted
     syntaxHighlight: { type: 'shiki', excludeLangs: ['math', 'mermaid'] },
     shikiConfig: {
-      // Same palette as the rest of the site
-      theme: 'one-dark-pro',
+      // Tema oscuro sobrio para lectura monocromática
+      theme: 'min-dark',
       wrap: false,
       langAlias: {
         gitignore: 'txt',

@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
 import { site } from '../config';
 import { useTranslations, type Lang } from '../i18n/ui';
 
@@ -11,35 +11,39 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="contact" class="section">
+<section id="contact" class="section" aria-labelledby="heading-contact">
   <div class="container">
-    <div class="panel cta" data-reveal data-reactive>
-      <div class="copy-col">
-        <p class="eyebrow" aria-hidden="true"><span class="prompt">$</span> ping steven</p>
-        <h2>{t('contact.heading')}</h2>
-        <p>{t('contact.text')}</p>
-      </div>
-      <div class="channels">
-        <a class="email" href={`mailto:${site.email}`}>
+    <SectionTitle index="04" title={t('contact.heading')} id="heading-contact" />
+
+    <div class="contact-grid" data-reveal>
+      <p class="contact-note">{t('contact.text')}</p>
+
+      <div class="contact-channels">
+        <a class="contact-email" href={`mailto:${site.email}`}>
           <span>{site.email}</span>
-          <Icon name="arrow-up-right" size={20} class="email-arrow" />
+          <span class="email-arrow" aria-hidden="true">↗</span>
         </a>
-        <div class="actions">
-          <button type="button" class="btn btn-sm copy" hidden data-copy-email={site.email}
+
+        <div class="contact-actions">
+          <button
+            type="button"
+            class="btn btn-primary copy-btn"
+            data-copy-email={site.email}
             data-ready={t('contact.copy')}
             data-copied={t('contact.copied')}
-            data-failed={t('contact.copyFailed')}>
-            <Icon name="copy" size={14} class="icon-copy" />
-            <Icon name="check" size={14} class="icon-check" />
+            data-failed={t('contact.copyFailed')}
+          >
             <span data-copy-label aria-live="polite">{t('contact.copy')}</span>
           </button>
-          <a class="btn btn-sm" href={site.github} target="_blank" rel="noopener noreferrer">
-            <Icon name="github" size={15} />
-            GitHub
+
+          <a class="channel-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn-sm" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-            <Icon name="linkedin" size={15} />
-            LinkedIn
+
+          <a class="channel-link" href={site.github} target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -47,143 +51,97 @@ const t = useTranslations(lang);
   </div>
 </section>
 
-<script>
-  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
-  const label = copyButton?.querySelector<HTMLElement>('[data-copy-label]');
-
-  if (copyButton && label && navigator.clipboard?.writeText) {
-    const { copyEmail, ready, copied, failed } = copyButton.dataset;
-    let resetTimer = 0;
-    copyButton.hidden = false;
-
-    copyButton.addEventListener('click', async () => {
-      if (!copyEmail) return;
-
-      try {
-        await navigator.clipboard.writeText(copyEmail);
-        label.textContent = copied ?? '';
-        copyButton.dataset.copyState = 'copied';
-      } catch {
-        label.textContent = failed ?? '';
-        copyButton.dataset.copyState = 'failed';
-      }
-
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => {
-        delete copyButton.dataset.copyState;
-        label.textContent = ready ?? '';
-      }, 2800);
-    });
-  }
-</script>
-
 <style>
-  .cta {
+  .contact-grid {
     display: grid;
-    align-items: center;
-    gap: 28px;
-    padding: clamp(26px, 5vw, 56px);
-    border-radius: var(--radius-xl);
-    border-color: rgb(167 139 250 / 0.24);
-    border-block-start-color: rgb(167 139 250 / 0.45);
-    background:
-      radial-gradient(ellipse 60% 80% at 92% 0%, rgb(135 108 232 / 0.22), transparent 68%),
-      radial-gradient(ellipse 45% 65% at 10% 100%, rgb(34 211 238 / 0.1), transparent 72%),
-      var(--panel-fill);
+    gap: 28px 48px;
+    align-items: start;
   }
 
   @media (min-width: 780px) {
-    .cta {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-      gap: 40px;
+    .contact-grid {
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
     }
 
-    .channels {
+    .contact-channels {
       justify-self: end;
+      text-align: right;
+    }
+
+    .contact-actions {
+      justify-content: flex-end;
     }
   }
 
-  .eyebrow {
+  .contact-note {
+    margin: 0;
+    max-width: 42ch;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .contact-email {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .email-arrow {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    transition: color 0.18s ease, transform 0.2s var(--ease-out);
+  }
+
+  .contact-email:hover {
+    color: var(--accent);
+  }
+
+  .contact-email:hover .email-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  .copy-btn {
+    min-width: 158px;
+  }
+
+  .copy-btn[data-copy-state='copied'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg-primary);
+  }
+
+  .channel-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin: 0 0 12px;
-    padding: 3px 10px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgb(10 15 25 / 0.72);
-    color: var(--accent-2);
-    font: 0.75rem/1.4 var(--font-mono);
-  }
-
-  h2 {
-    margin: 0 0 12px;
-  }
-
-  .copy-col p:last-child {
-    margin: 0;
-    max-width: 44ch;
-    font-size: 1.05rem;
-  }
-
-  .email {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-    color: var(--ink-strong);
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 3vw, 1.95rem);
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
     text-decoration: none;
-    overflow-wrap: anywhere;
-    transition: color 0.2s ease;
   }
 
-  .email :global(.email-arrow) {
+  .channel-link:hover {
     color: var(--accent);
-    transition: transform 0.22s var(--ease-out);
-  }
-
-  .email:hover {
-    color: var(--accent);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .email:hover :global(.email-arrow) {
-      transform: translate(3px, -3px);
-    }
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .copy[hidden] { display: none; }
-
-  .copy {
-    min-width: 128px;
-    border-color: rgb(167 139 250 / 0.34);
-    background: rgb(167 139 250 / 0.12);
-    color: var(--accent);
-    cursor: pointer;
-  }
-
-  .copy :global(.icon-check) { display: none; }
-
-  .copy[data-copy-state='copied'] {
-    border-color: rgb(52 211 153 / 0.42);
-    background: rgb(52 211 153 / 0.12);
-    color: #b7f5ca;
-  }
-
-  .copy[data-copy-state='copied'] :global(.icon-copy) { display: none; }
-  .copy[data-copy-state='copied'] :global(.icon-check) { display: inline-block; }
-
-  .copy[data-copy-state='failed'] {
-    border-color: rgb(251 113 133 / 0.4);
-    color: var(--red);
   }
 </style>

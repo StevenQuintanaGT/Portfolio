@@ -1,18 +1,17 @@
 ---
-// The full one-page site. Each language page renders this with its own `lang`.
+// Portada bilingüe "Atlas Técnico". Cada idioma (/ y /es/) renderiza este componente.
 import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
-import About from './About.astro';
-import Experience from './Experience.astro';
-import Skills from './Skills.astro';
+import StarDivider from './StarDivider.astro';
 import Projects from './Projects.astro';
-import Certifications from './Certifications.astro';
 import LatestPosts from './LatestPosts.astro';
+import Background from './Background.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import { site } from '../config';
 import { useTranslations, type Lang } from '../i18n/ui';
+import { serializeJsonForScript } from '../lib/safe-json';
 
 interface Props {
   lang: Lang;
@@ -21,8 +20,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Structured data: tells Google this site is about the person "Steven Quintana"
-// and links it to the same person's GitHub and LinkedIn profiles.
 const siteUrl = new URL('/', Astro.site).href;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -36,7 +33,7 @@ const structuredData = {
       jobTitle: t('experience.omas'),
       worksFor: { '@type': 'GovernmentOrganization', name: t('experience.employer') },
       description: t('meta.description'),
-      knowsAbout: ['Cybersecurity', 'Cloud', 'Infrastructure', 'Linux', 'Windows Server'],
+      knowsAbout: ['Cybersecurity', 'Cloud', 'Zero Trust', 'Linux', 'AWS', 'Cloudflare'],
       affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidad Mariano Gálvez de Guatemala' },
       address: { '@type': 'PostalAddress', addressCountry: 'GT' },
       sameAs: [site.github, site.linkedin, site.credly],
@@ -54,16 +51,17 @@ const structuredData = {
 ---
 
 <Base lang={lang}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" slot="head" set:html={serializeJsonForScript(structuredData)} />
   <Nav lang={lang} />
   <main>
     <Hero lang={lang} />
+    <StarDivider />
     <Projects lang={lang} />
-    <About lang={lang} />
-    <Experience lang={lang} />
-    <Skills lang={lang} />
-    <Certifications lang={lang} />
+    <StarDivider />
     <LatestPosts lang={lang} />
+    <StarDivider />
+    <Background lang={lang} />
+    <StarDivider />
     <Contact lang={lang} />
   </main>
   <Footer lang={lang} />

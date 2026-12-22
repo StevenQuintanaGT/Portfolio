@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import Icon from './Icon.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -18,40 +17,57 @@ const onBlog = Astro.url.pathname.startsWith(blog.replace(/\/$/, ''));
 
 const links = [
   { href: `${home}#projects`, label: t('nav.projects') },
-  { href: `${home}#about`, label: t('nav.about') },
-  { href: `${home}#experience`, label: t('nav.experience') },
-  { href: `${home}#skills`, label: t('nav.skills') },
-  { href: `${home}#certs`, label: t('nav.certs') },
-  { href: blog, label: t('nav.blog'), current: onBlog },
+  { href: onBlog ? blog : `${home}#writing`, label: t('nav.writing'), current: onBlog },
+  { href: `${home}#background`, label: t('nav.background') },
   { href: `${home}#contact`, label: t('nav.contact') },
 ];
+
+const enUrl = lang === 'en' ? Astro.url.pathname : switchUrl;
+const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
 ---
 
-<header class="nav">
-  <div class="progress" data-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
   <nav class="container nav-inner" aria-label={t('nav.label')}>
-    <a class="brand" href={home} aria-label={t('nav.home')}>
-      <img src="/brand/logo.svg" alt="" width="480" height="112" />
-    </a>
-    <ul class="links desktop">
-      {links.map(({ href, label, current }) => (
-        <li><a href={href} aria-current={current ? 'page' : undefined}>{label}</a></li>
-      ))}
-    </ul>
-    <a class="lang" href={switchUrl} hreflang={otherLang} lang={otherLang} title={t('nav.switch')}>
-      <Icon name="globe" size={14} />
-      <span class="visually-hidden">{t('nav.switch')} </span>{otherLang.toUpperCase()}
-    </a>
-    <details class="menu" data-nav-menu>
-      <summary>
-        <span class="menu-icon" aria-hidden="true"></span>{t('nav.menu')}
-      </summary>
-      <ul class="links mobile">
+    <a class="brand" href={home} aria-label={t('nav.home')}>msquintana.com</a>
+
+    <div class="nav-right">
+      <ul class="nav-links desktop">
         {links.map(({ href, label, current }) => (
-          <li><a href={href} aria-current={current ? 'page' : undefined}>{label}</a></li>
+          <li>
+            <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>
+          </li>
         ))}
       </ul>
-    </details>
+
+      <div class="lang-switch" aria-label={t('nav.langLabel')}>
+        {lang === 'es' ? (
+          <span class="lang-active" aria-current="true">ES</span>
+        ) : (
+          <a href={esUrl} hreflang="es" lang="es" title="Ver en español">ES</a>
+        )}
+        <span class="lang-sep" aria-hidden="true">/</span>
+        {lang === 'en' ? (
+          <span class="lang-active" aria-current="true">EN</span>
+        ) : (
+          <a href={enUrl} hreflang="en" lang="en" title="View in English">EN</a>
+        )}
+      </div>
+
+      <details class="mobile-menu" data-nav-menu>
+        <summary aria-label={t('nav.menu')}>
+          <span class="menu-bars" aria-hidden="true"></span>
+          <span>{t('nav.menu')}</span>
+        </summary>
+        <ul class="nav-links mobile">
+          {links.map(({ href, label, current }) => (
+            <li>
+              <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
   </nav>
 </header>
 
@@ -81,183 +97,185 @@ const links = [
 </script>
 
 <style>
-  .nav {
+  .site-header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    padding-top: 13px;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .scroll-progress {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.45;
+    transform: scaleX(0);
+    transform-origin: left;
     pointer-events: none;
   }
 
   .nav-inner {
     display: flex;
     align-items: center;
-    width: calc(100% - 2 * var(--gutter));
-    max-width: calc(var(--max-width) - 2 * var(--gutter));
-    min-height: 58px;
-    gap: 8px;
-    padding: 6px 8px 6px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgb(7 11 20 / 0.84);
-    box-shadow:
-      0 12px 32px rgb(0 0 0 / 0.38),
-      inset 0 1px 0 rgb(248 250 252 / 0.07);
-    backdrop-filter: blur(18px);
-    pointer-events: auto;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 62px;
   }
 
   .brand {
-    display: inline-flex;
-    align-items: center;
-    margin-inline-end: auto;
-    border-radius: var(--radius-sm);
-    transition: opacity 0.2s ease;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .brand:hover {
-    opacity: 0.9;
+    color: var(--accent);
   }
 
-  .brand img {
-    display: block;
-    width: auto;
-    height: clamp(28px, 8.5vw, 36px);
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 28px);
   }
 
-  .links {
+  .nav-links {
     list-style: none;
     margin: 0;
     padding: 0;
-    font-size: 0.875rem;
   }
 
   .desktop {
     display: none;
     align-items: center;
-    gap: 3px;
-    margin-inline-end: 8px;
+    gap: clamp(18px, 2.5vw, 28px);
   }
 
-  .links a,
-  .lang,
-  summary {
-    display: flex;
-    align-items: center;
-    min-height: 38px;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    color: var(--ink);
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
     text-decoration: none;
     white-space: nowrap;
+    padding-block: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
   }
 
-  .links a {
-    position: relative;
-    padding-inline: 12px;
-    font-weight: 500;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  .nav-links a:hover,
+  .nav-links a[aria-current] {
+    color: var(--accent);
   }
 
-  .links a:hover {
-    color: var(--ink-strong);
-    background: rgb(167 139 250 / 0.09);
+  .nav-links a[aria-current='page'],
+  .nav-links a[aria-current='location'] {
+    border-bottom-color: var(--border-strong);
   }
 
-  .links a[aria-current] {
-    color: var(--ink-strong);
-    border-color: rgb(167 139 250 / 0.32);
-    background: rgb(167 139 250 / 0.14);
-  }
-
-  .lang,
-  summary {
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-    padding-inline: 12px;
-    border: 1px solid var(--line-strong);
-    background: rgb(15 23 42 / 0.78);
-    color: var(--ink-strong);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .lang {
+    padding-inline-start: clamp(12px, 2vw, 20px);
+    border-left: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
-  .lang:hover,
-  summary:hover {
-    border-color: rgb(34 211 238 / 0.55);
-    background: var(--surface-raised);
-    color: var(--accent-2);
+  .lang-switch a {
+    color: var(--text-secondary);
+    text-decoration: none;
   }
 
-  .menu {
+  .lang-switch a:hover {
+    color: var(--accent);
+  }
+
+  .lang-active {
+    color: var(--accent);
+  }
+
+  .lang-sep {
+    color: var(--text-muted);
+  }
+
+  .mobile-menu {
     position: relative;
   }
 
   summary {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
+    min-height: 36px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     list-style: none;
     cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
   }
 
   summary::-webkit-details-marker {
     display: none;
   }
 
-  .menu-icon {
-    width: 14px;
-    height: 8px;
-    border-block: 1.5px solid currentColor;
+  summary:hover {
+    border-color: var(--border-strong);
+    color: var(--accent);
+  }
+
+  .menu-bars {
+    width: 12px;
+    height: 7px;
+    border-block: 1px solid currentColor;
   }
 
   .mobile {
     position: absolute;
-    inset-block-start: calc(100% + 12px);
+    inset-block-start: calc(100% + 10px);
     inset-inline-end: 0;
     display: grid;
-    gap: 2px;
-    min-width: 210px;
-    padding: 6px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-lg);
-    background: rgb(12 16 28 / 0.96);
-    backdrop-filter: blur(18px);
-    box-shadow: 0 16px 40px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(248 250 252 / 0.06);
+    min-width: 196px;
+    padding: 8px 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    background: var(--bg-surface);
   }
 
   .mobile a {
-    border-radius: var(--radius-md);
+    display: block;
+    padding: 10px 16px;
+    border-bottom: 0;
   }
 
-  .progress {
-    position: fixed;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--grad);
-    box-shadow: 0 0 12px rgb(167 139 250 / 0.45);
-    transform: scaleX(0);
-    transform-origin: left;
+  .mobile a:hover {
+    background: var(--bg-surface-hover);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .menu[open] .mobile {
-      animation: menu-in 0.2s ease-out both;
-    }
-  }
-
-  @keyframes menu-in {
-    from { opacity: 0; transform: translateY(-5px); }
-  }
-
-  @media (min-width: 1000px) {
+  @media (min-width: 780px) {
     .desktop {
       display: flex;
     }
 
-    .menu {
+    .mobile-menu {
       display: none;
     }
   }

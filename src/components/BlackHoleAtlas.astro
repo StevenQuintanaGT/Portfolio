@@ -1,0 +1,495 @@
+---
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+---
+
+<figure class="bh-atlas" role="img" aria-label={alt}>
+  <div class="bh-stage">
+    <svg
+      class="bh-svg"
+      viewBox="0 0 440 440"
+      width="440"
+      height="440"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="bh-aura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+          <stop offset="42%" stop-color="#EAEAE6" stop-opacity="0.09" />
+          <stop offset="72%" stop-color="#EAEAE6" stop-opacity="0.025" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="bh-disk-back" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#EAEAE6" stop-opacity="0.05" />
+          <stop offset="22%" stop-color="#EAEAE6" stop-opacity="0.42" />
+          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.52" />
+          <stop offset="78%" stop-color="#EAEAE6" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#EAEAE6" stop-opacity="0.06" />
+        </linearGradient>
+
+        <linearGradient id="bh-disk-front" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#EAEAE6" stop-opacity="0.04" />
+          <stop offset="16%" stop-color="#EAEAE6" stop-opacity="0.65" />
+          <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.95" />
+          <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#EAEAE6" stop-opacity="0.05" />
+        </linearGradient>
+
+        <linearGradient id="bh-pulse-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08" />
+          <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.85" />
+          <stop offset="55%" stop-color="#FFFFFF" stop-opacity="1" />
+          <stop offset="85%" stop-color="#EAEAE6" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
+        </linearGradient>
+
+        <filter id="bh-glow-ring" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <filter id="bh-glow-ribbon" x="-25%" y="-60%" width="150%" height="220%">
+          <feGaussianBlur stdDeviation="3.4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <filter id="bh-glow-star" x="-120%" y="-120%" width="340%" height="340%">
+          <feGaussianBlur stdDeviation="2.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- 1. Ambient atmospheric aura -->
+      <circle cx="220" cy="220" r="158" fill="url(#bh-aura)" class="bh-aura-pulse" />
+
+      <!-- 2. Static subtle astronomical crosshair axes -->
+      <g class="bh-axes" stroke="#888885" stroke-width="0.9" stroke-dasharray="1 7.5" stroke-linecap="round" opacity="0.22">
+        <line x1="220" y1="42" x2="220" y2="398" />
+        <line x1="42" y1="220" x2="398" y2="220" />
+      </g>
+
+      <!-- 3. Outer celestial coordinate dial (ultra-slow rotation) -->
+      <g class="bh-dial">
+        <circle
+          cx="220"
+          cy="220"
+          r="196"
+          stroke="#888885"
+          stroke-width="1"
+          stroke-dasharray="1.2 6.8"
+          stroke-linecap="round"
+          opacity="0.34"
+        />
+        <path
+          d="M 60 176 A 166 166 0 0 1 182 58"
+          stroke="#888885"
+          stroke-width="1"
+          stroke-dasharray="1.2 5.4"
+          stroke-linecap="round"
+          opacity="0.38"
+        />
+        <g stroke="#888885" stroke-width="1.15" stroke-linecap="round" opacity="0.52">
+          <line x1="86" y1="86" x2="77" y2="77" />
+          <line x1="354" y1="354" x2="363" y2="363" />
+          <line x1="100" y1="340" x2="92" y2="348" />
+        </g>
+      </g>
+
+      <!-- 4. Polar tilted gravitational orbit -->
+      <g transform="rotate(24 220 220)">
+        <ellipse
+          class="bh-polar-orbit"
+          cx="220"
+          cy="220"
+          rx="96"
+          ry="172"
+          stroke="#EAEAE6"
+          stroke-width="0.95"
+          stroke-dasharray="1.3 3.4"
+          stroke-linecap="round"
+          opacity="0.34"
+        />
+        <ellipse
+          class="bh-polar-pulse"
+          cx="220"
+          cy="220"
+          rx="96"
+          ry="172"
+          pathLength="100"
+          stroke="#FFFFFF"
+          stroke-width="1.35"
+          stroke-dasharray="5 95"
+          stroke-linecap="round"
+          opacity="0.55"
+        />
+      </g>
+
+      <!-- 5. Accretion disk — BACK HALF -->
+      <g transform="rotate(-19 220 220)">
+        <path
+          class="bh-dash-back"
+          d="M 32 220 A 188 43 0 0 1 408 220"
+          stroke="#888885"
+          stroke-width="1"
+          stroke-dasharray="2.4 5.2"
+          opacity="0.32"
+        />
+        <path
+          d="M 52 220 A 168 35 0 0 1 388 220"
+          stroke="url(#bh-disk-back)"
+          stroke-width="5.5"
+          stroke-linecap="round"
+          filter="url(#bh-glow-ribbon)"
+          opacity="0.55"
+        />
+        <path
+          d="M 52 220 A 168 35 0 0 1 388 220"
+          stroke="url(#bh-disk-back)"
+          stroke-width="1.35"
+          stroke-linecap="round"
+          opacity="0.72"
+        />
+        <path
+          d="M 70 220 A 150 28 0 0 1 370 220"
+          stroke="url(#bh-disk-back)"
+          stroke-width="0.95"
+          stroke-linecap="round"
+          opacity="0.45"
+        />
+        <path
+          class="bh-stream bh-stream-back"
+          d="M 52 220 A 168 35 0 0 1 388 220"
+          pathLength="100"
+          stroke="url(#bh-pulse-grad)"
+          stroke-width="2"
+          stroke-dasharray="24 76"
+          stroke-linecap="round"
+          filter="url(#bh-glow-ribbon)"
+          opacity="0.6"
+        />
+      </g>
+
+      <!-- 6. EVENT HORIZON SHADOW + DOUBLE PHOTON RING -->
+      <g class="bh-core">
+        <circle cx="220" cy="220" r="65" fill="#000000" />
+        <circle
+          class="bh-photon-halo"
+          cx="220"
+          cy="220"
+          r="67"
+          stroke="#FFFFFF"
+          stroke-width="4.2"
+          opacity="0.45"
+          filter="url(#bh-glow-ring)"
+        />
+        <circle
+          class="bh-photon-outer"
+          cx="220"
+          cy="220"
+          r="67"
+          stroke="#EAEAE6"
+          stroke-width="1.4"
+          opacity="0.92"
+        />
+        <circle
+          class="bh-photon-shimmer"
+          cx="220"
+          cy="220"
+          r="67"
+          pathLength="100"
+          stroke="#FFFFFF"
+          stroke-width="1.9"
+          stroke-dasharray="22 78"
+          stroke-linecap="round"
+          filter="url(#bh-glow-ribbon)"
+          opacity="0.82"
+        />
+        <circle
+          cx="220"
+          cy="220"
+          r="59"
+          stroke="#EAEAE6"
+          stroke-width="1.15"
+          opacity="0.9"
+        />
+        <circle cx="220" cy="220" r="58.2" fill="#000000" />
+      </g>
+
+      <!-- 7. Accretion disk — FRONT HALF -->
+      <g transform="rotate(-19 220 220)">
+        <path
+          class="bh-dash-front"
+          d="M 408 220 A 188 43 0 0 1 32 220"
+          stroke="#888885"
+          stroke-width="1"
+          stroke-dasharray="2.4 5.2"
+          opacity="0.42"
+        />
+        <path
+          d="M 388 220 A 168 35 0 0 1 52 220"
+          stroke="url(#bh-disk-front)"
+          stroke-width="7.5"
+          stroke-linecap="round"
+          filter="url(#bh-glow-ribbon)"
+          opacity="0.42"
+        />
+        <path
+          d="M 388 220 A 168 35 0 0 1 52 220"
+          stroke="url(#bh-disk-front)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          opacity="0.95"
+        />
+        <path
+          d="M 370 220 A 150 28 0 0 1 70 220"
+          stroke="url(#bh-disk-front)"
+          stroke-width="1.1"
+          stroke-linecap="round"
+          opacity="0.72"
+        />
+        <path
+          class="bh-stream bh-stream-front"
+          d="M 388 220 A 168 35 0 0 1 52 220"
+          pathLength="100"
+          stroke="url(#bh-pulse-grad)"
+          stroke-width="2.4"
+          stroke-dasharray="28 72"
+          stroke-linecap="round"
+          filter="url(#bh-glow-ribbon)"
+          opacity="0.95"
+        />
+        <path
+          class="bh-stream bh-stream-inner"
+          d="M 370 220 A 150 28 0 0 1 70 220"
+          pathLength="100"
+          stroke="url(#bh-pulse-grad)"
+          stroke-width="1.4"
+          stroke-dasharray="18 82"
+          stroke-linecap="round"
+          opacity="0.85"
+        />
+      </g>
+
+      <!-- 8. Crisp 4-point celestial stars & pinpoint micro-dots -->
+      <g class="bh-stars" fill="#EAEAE6">
+        <path
+          class="bh-star bh-star-1"
+          d="M 96 91 L 97.6 96.4 L 103 98 L 97.6 99.6 L 96 105 L 94.4 99.6 L 89 98 L 94.4 96.4 Z"
+          filter="url(#bh-glow-star)"
+        />
+        <path
+          class="bh-star bh-star-2"
+          d="M 347 72 L 348.5 76.5 L 353 78 L 348.5 79.5 L 347 84 L 345.5 79.5 L 341 78 L 345.5 76.5 Z"
+          fill="#FFFFFF"
+          filter="url(#bh-glow-star)"
+        />
+        <path
+          class="bh-star bh-star-3"
+          d="M 360 128 L 361 131 L 364 132 L 361 133 L 360 136 L 359 133 L 356 132 L 359 131 Z"
+        />
+        <path
+          class="bh-star bh-star-4"
+          d="M 111 317 L 112 320 L 115 321 L 112 322 L 111 325 L 110 322 L 107 321 L 110 320 Z"
+        />
+        <circle cx="144" cy="76" r="1.2" opacity="0.45" />
+        <circle cx="312" cy="86" r="1.1" opacity="0.4" />
+        <circle cx="342" cy="300" r="1.4" opacity="0.55" />
+      </g>
+    </svg>
+  </div>
+</figure>
+
+<style>
+  .bh-atlas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    user-select: none;
+  }
+
+  .bh-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .bh-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bh-dial {
+      transform-origin: 220px 220px;
+      animation: bh-rotate 140s linear infinite;
+    }
+
+    .bh-polar-orbit {
+      animation: bh-dash-polar 26s linear infinite;
+    }
+
+    .bh-polar-pulse {
+      animation: bh-orbit-pulse 18s linear infinite;
+    }
+
+    .bh-dash-back,
+    .bh-dash-front {
+      animation: bh-dash-disk 14s linear infinite;
+    }
+
+    .bh-stream-back {
+      animation: bh-stream-flow 9s linear infinite;
+    }
+
+    .bh-stream-front {
+      animation: bh-stream-flow 9s linear infinite;
+      animation-delay: -4.5s;
+    }
+
+    .bh-stream-inner {
+      animation: bh-stream-flow 6.2s linear infinite;
+      animation-delay: -1.8s;
+    }
+
+    .bh-photon-shimmer {
+      transform-origin: 220px 220px;
+      animation: bh-rotate 16s linear infinite;
+    }
+
+    .bh-photon-halo {
+      animation: bh-breathe 5.6s ease-in-out infinite;
+    }
+
+    .bh-aura-pulse {
+      animation: bh-aura 7.5s ease-in-out infinite;
+    }
+
+    .bh-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bh-twinkle 5.5s ease-in-out infinite;
+    }
+
+    .bh-star-2 {
+      animation-duration: 4.4s;
+      animation-delay: -1.6s;
+    }
+
+    .bh-star-3 {
+      animation-duration: 6.4s;
+      animation-delay: -3.1s;
+    }
+
+    .bh-star-4 {
+      animation-duration: 5.8s;
+      animation-delay: -2.4s;
+    }
+  }
+
+  @keyframes bh-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes bh-dash-polar {
+    to {
+      stroke-dashoffset: -47;
+    }
+  }
+
+  @keyframes bh-orbit-pulse {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bh-dash-disk {
+    to {
+      stroke-dashoffset: -76;
+    }
+  }
+
+  @keyframes bh-stream-flow {
+    0% {
+      stroke-dashoffset: 118;
+      opacity: 0;
+    }
+    14% {
+      opacity: 0.9;
+    }
+    82% {
+      opacity: 0.9;
+    }
+    100% {
+      stroke-dashoffset: -18;
+      opacity: 0;
+    }
+  }
+
+  @keyframes bh-breathe {
+    0%,
+    100% {
+      opacity: 0.36;
+    }
+    50% {
+      opacity: 0.62;
+    }
+  }
+
+  @keyframes bh-aura {
+    0%,
+    100% {
+      opacity: 0.82;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes bh-twinkle {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  @media (min-width: 840px) {
+    .bh-atlas {
+      justify-self: end;
+      margin-inline: 0;
+      max-width: 415px;
+    }
+  }
+</style>

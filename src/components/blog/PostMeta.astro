@@ -1,5 +1,4 @@
 ---
-// Date · updated date · reading time (· draft), shown on cards and post pages
 import { formatDate, readingTime, type Post } from '../../lib/blog';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
@@ -13,37 +12,50 @@ const t = useTranslations(lang);
 const { date, updated, draft } = post.data;
 ---
 
-<p class="meta">
+<p class="post-meta">
   <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
-  {
-    updated && (
+  <span class="sep" aria-hidden="true">·</span>
+  <span>{t('blog.readingTime').replace('{n}', String(readingTime(post)))}</span>
+  {updated && (
+    <>
+      <span class="sep" aria-hidden="true">·</span>
       <span>
-        · {t('blog.updated')} <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time>
+        {t('blog.updated')} <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time>
       </span>
-    )
-  }
-  <span>· {t('blog.readingTime').replace('{n}', String(readingTime(post)))}</span>
-  {post.data.lang !== lang && <span>· {t(`blog.lang.${post.data.lang}`)}</span>}
+    </>
+  )}
+  {post.data.lang !== lang && (
+    <>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>{t(`blog.lang.${post.data.lang}`)}</span>
+    </>
+  )}
   {draft && <span class="draft">{t('blog.draft')}</span>}
 </p>
 
 <style>
-  .meta {
+  .post-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: 6px 10px;
     margin: 0;
+    max-width: none;
     font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: var(--ink-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
   }
 
-  /* Only visible in `npm run dev`: drafts never reach the published site */
+  .sep {
+    color: var(--text-muted);
+  }
+
   .draft {
-    padding: 0 8px;
-    border: 1px solid var(--yellow);
-    border-radius: var(--radius-sm);
-    color: var(--yellow);
+    padding: 1px 7px;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    color: var(--accent);
   }
 </style>

@@ -1,8 +1,6 @@
 ---
-import Icon from './Icon.astro';
 import SectionTitle from './SectionTitle.astro';
-import PostCard from './blog/PostCard.astro';
-import { blogUrl, getPosts } from '../lib/blog';
+import { blogUrl, formatYearMonth, getPosts, postUrl, readingTime } from '../lib/blog';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -11,48 +9,183 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const posts = (await getPosts()).slice(0, 2);
+const posts = (await getPosts()).slice(0, 5);
 ---
 
 {posts.length > 0 && (
-  <section id="blog" class="section">
+  <section id="writing" class="section" aria-labelledby="heading-writing">
     <div class="container">
-      <div class="latest-head">
-        <SectionTitle title={t('latest.heading')} eyebrow="ls -t ~/blog" />
-        <a class="btn btn-sm all-link" href={blogUrl(lang)}>
-          <span>{t('latest.all')}</span>
-          <Icon name="arrow-right" size={14} />
+      <SectionTitle index="02" title={t('writing.heading')} id="heading-writing">
+        <a class="all-writing" href={blogUrl(lang)}>
+          <span>{t('writing.all')}</span>
+          <span aria-hidden="true">→</span>
         </a>
-      </div>
-      <div class="grid">
-        {posts.map((post) => <PostCard lang={lang} post={post} />)}
-      </div>
+      </SectionTitle>
+
+      <ol class="writing-list">
+        {posts.map((post) => {
+          const mins = t('writing.minShort').replace('{n}', String(readingTime(post)));
+          const category = post.data.tags[0];
+
+          return (
+            <li data-reveal>
+              <a class="writing-row" href={postUrl(lang, post)}>
+                <time class="writing-date" datetime={post.data.date.toISOString()}>
+                  {formatYearMonth(post.data.date)}
+                </time>
+                <span class="writing-title" lang={post.data.lang}>
+                  {post.data.title}
+                </span>
+                <span class="writing-meta">
+                  <span class="writing-mins">{mins}</span>
+                  {category && <span class="mini-tag">{category}</span>}
+                  <span class="writing-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   </section>
 )}
 
 <style>
-  .latest-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: clamp(26px, 4vw, 44px);
+  .all-writing {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.18s ease;
   }
 
-  .latest-head :global(.section-heading) {
-    margin-bottom: 0;
+  .all-writing:hover {
+    color: var(--accent);
   }
 
-  .grid {
+  .writing-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .writing-list li {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .writing-row {
+    position: relative;
     display: grid;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px 20px;
+    align-items: baseline;
+    padding-block: clamp(19px, 2.5vw, 25px);
+    padding-inline: clamp(8px, 1.4vw, 18px);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.22s ease;
+  }
+
+  .writing-row::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 2px;
+    content: '';
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.24s var(--ease-out);
+  }
+
+  .writing-row:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 68%, transparent 100%);
+  }
+
+  .writing-row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .writing-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+  }
+
+  .writing-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 2vw, 1.4rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    color: var(--text-primary);
+    transition: color 0.18s ease, transform 0.22s var(--ease-out);
+  }
+
+  .writing-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .mini-tag {
+    padding: 2px 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .writing-arrow {
+    margin-inline-start: auto;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: color 0.18s ease, transform 0.2s var(--ease-out);
+  }
+
+  .writing-row:hover .writing-title {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .writing-row:hover .mini-tag {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .writing-row:hover .writing-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
   }
 
   @media (min-width: 760px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .writing-row {
+      grid-template-columns: 6.2rem minmax(0, 1fr) auto;
+      gap: 24px;
+    }
+
+    .writing-meta {
+      justify-content: flex-end;
+      white-space: nowrap;
+    }
+
+    .writing-arrow {
+      margin-inline-start: 4px;
     }
   }
 </style>

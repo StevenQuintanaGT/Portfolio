@@ -16,7 +16,7 @@ const { lang, tags } = Astro.props;
       {tags.map((tag) => (
         <li>
           <a class="tag tag-link" href={tagUrl(lang, tag)}>
-            #{tag}
+            {tag}
           </a>
         </li>
       ))}
@@ -27,12 +27,11 @@ const { lang, tags } = Astro.props;
 <style>
   .tag-link {
     text-decoration: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
   .tag-link:hover {
-    border-color: rgb(167 139 250 / 0.45);
-    background: rgb(167 139 250 / 0.1);
-    color: var(--ink-strong);
+    border-color: var(--border-strong);
+    background: var(--bg-surface-hover);
+    color: var(--accent);
   }
 </style>

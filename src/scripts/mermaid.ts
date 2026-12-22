@@ -4,10 +4,36 @@
 
 const blocks = document.querySelectorAll<HTMLElement>('.prose pre > code.language-mermaid');
 
+const DANGEROUS_TAGS = new Set(['script', 'iframe', 'object', 'embed', 'link', 'meta', 'base']);
+const DANGEROUS_URI = /^\s*(?:javascript|vbscript|data\s*:\s*text\/html)/i;
+
+function parseSafeSvg(svgMarkup: string): SVGSVGElement | null {
+  const doc = new DOMParser().parseFromString(svgMarkup, 'text/html');
+  const svgEl = doc.body.querySelector('svg');
+  if (!svgEl) return null;
+
+  for (const el of Array.from(svgEl.querySelectorAll('*'))) {
+    if (DANGEROUS_TAGS.has(el.tagName.toLowerCase())) {
+      el.remove();
+      continue;
+    }
+    for (const attr of Array.from(el.attributes)) {
+      const name = attr.name.toLowerCase();
+      if (name.startsWith('on')) {
+        el.removeAttribute(attr.name);
+      } else if ((name === 'href' || name === 'xlink:href' || name === 'src') && DANGEROUS_URI.test(attr.value)) {
+        el.removeAttribute(attr.name);
+      }
+    }
+  }
+
+  return document.importNode(svgEl, true) as SVGSVGElement;
+}
+
 async function renderDiagrams() {
   const { default: mermaid } = await import('mermaid');
 
-  // Same colors as global.css
+  // Paleta Atlas Técnico — Modo Espacio
   mermaid.initialize({
     startOnLoad: false,
     securityLevel: 'strict',
@@ -15,18 +41,18 @@ async function renderDiagrams() {
     fontFamily: 'Inter, system-ui, sans-serif',
     themeVariables: {
       darkMode: true,
-      background: '#070B14',
-      primaryColor: '#172238',
-      primaryBorderColor: '#A78BFA',
-      primaryTextColor: '#F8FAFC',
-      secondaryColor: '#0F172A',
-      tertiaryColor: '#0F172A',
-      lineColor: '#22D3EE',
-      textColor: '#CBD5E1',
-      edgeLabelBackground: '#0B1120',
-      clusterBkg: '#0F172A',
-      clusterBorder: '#24324B',
-      fontSize: '15px',
+      background: '#000000',
+      primaryColor: '#0C0C0D',
+      primaryBorderColor: '#888885',
+      primaryTextColor: '#EAEAE6',
+      secondaryColor: '#0C0C0D',
+      tertiaryColor: '#141416',
+      lineColor: '#888885',
+      textColor: '#EAEAE6',
+      edgeLabelBackground: '#000000',
+      clusterBkg: '#0C0C0D',
+      clusterBorder: '#585855',
+      fontSize: '14px',
     },
   });
 
@@ -34,9 +60,11 @@ async function renderDiagrams() {
     const pre = code.parentElement!;
     try {
       const { svg } = await mermaid.render(`mermaid-${i}`, code.textContent ?? '');
+      const svgNode = parseSafeSvg(svg);
+      if (!svgNode) throw new Error('Mermaid did not return a valid SVG root.');
       const figure = document.createElement('figure');
       figure.className = 'diagram';
-      figure.innerHTML = svg;
+      figure.append(svgNode);
       pre.replaceWith(figure);
     } catch (error) {
       console.warn('Mermaid diagram could not be drawn, showing the code instead.', error);

@@ -10,20 +10,17 @@
 
 </div>
 
-Sitio estático de una sola página, con un blog de artículos y write-ups técnicos. Usa la identidad **Enlace compacto v2** (paleta Noche abisal, violeta enlace y cian señal), tipografía Space Grotesk y una
-estética de terminal. Está en **inglés** (`/`) y **español** (`/es/`), y el botón EN / ES cambia de idioma en cualquier
-página.
+Sitio estático de una sola página, con un blog de artículos y write-ups técnicos. Usa la identidad **Atlas Técnico** junto a **Ligadura Editorial SQ** (paleta monocromática en negro puro `#000000`), tipografía Newsreader, Inter y JetBrains Mono, y estética astronómica editorial. Está en **inglés** (`/`) y **español** (`/es/`), y el selector ES / EN cambia de idioma en cualquier página.
 
 ## Qué tiene
 
 | Parte | Qué hace |
 | --- | --- |
-| **Inicio** | Presenta el perfil, una terminal interactiva y un fondo de circuitos que reacciona al cursor. |
-| **Terminal interactiva** | Comandos `help`, `whoami`, `about`, `experience`, `skills`, `projects`, `certs`, `blog`, `contact`, `lang` y `clear`, con alias en español, historial (↑ ↓) y autocompletado con Tab. |
-| **Secciones** | Perfil y educación, experiencia profesional, habilidades, proyectos con enlaces, certificaciones y formación, y contacto. |
-| **Blog** | Artículos en Markdown, filtro por etiquetas, tiempo de lectura, código resaltado con Shiki (`one-dark-pro`) y feed RSS. |
-| **SEO** | `<title>`, descripción, `canonical`, `hreflang` y Open Graph en todas las páginas. Las imágenes de vista previa (PNG de 1200×630) se generan en el build. |
-| **Navegación** | El menú flotante marca la sección actual y se despliega en pantallas pequeñas. Las animaciones respetan la preferencia de movimiento reducido. |
+| **Inicio** | Propuesta de valor, telemetría de disponibilidad, acciones directas (copiar correo, LinkedIn, GitHub), ilustración vectorial animada del agujero negro y campo estelar monocromático con cometas. |
+| **Secciones** | 01 Proyectos (índice editorial *Problema → Solución → Impacto*), 02 Escritos Recientes, 03 Formación y Trayectoria (perfil, stack técnico, experiencia, educación y certificaciones) y 04 Contacto. |
+| **Blog** | Artículos en Markdown en columna de lectura de `68ch`, filtro por etiquetas, tiempo de lectura, código resaltado con Shiki (`min-dark`), diagramas Mermaid monocromáticos y feed RSS. |
+| **SEO** | `<title>`, descripción, `canonical`, `hreflang` y Open Graph en todas las páginas. La portada usa `public/images/og-image.png` y los artículos generan sus vistas previas (`1200×630`) en el build. |
+| **Navegación** | Barra superior fija con blur, marca activa según scroll y menú desplegable en móvil. Todas las animaciones respetan `prefers-reduced-motion`. |
 
 ## Tecnologías
 
@@ -32,10 +29,10 @@ página.
 | Sitio | [Astro](https://astro.build) 7, HTML estático sin frameworks de interfaz |
 | Contenido | Colecciones de contenido de Astro, validadas con Zod |
 | Idiomas | Rutas i18n de Astro (`en` por defecto, `es` en `/es/`) |
-| Código en el blog | Shiki con el tema `one-dark-pro` |
+| Código en el blog | Shiki con el tema `min-dark` |
 | Feed | `@astrojs/rss` |
 | Imágenes Open Graph | `satori` + `@resvg/resvg-js`, con las fuentes de `@fontsource` |
-| Tipografía | Space Grotesk (títulos), Inter (texto) y JetBrains Mono (detalles de terminal y código) |
+| Tipografía | Newsreader (títulos), Inter (texto) y JetBrains Mono (metadatos, etiquetas y código) |
 | Hosting | Cloudflare Pages |
 
 ## Verlo en tu computadora
@@ -165,4 +162,4 @@ aparte, que no hay que tocar.
 
 ---
 
-Hecho por [Steven Quintana](https://msquintana.com) · Identidad Enlace compacto v2 (Noche abisal, violeta enlace y cian señal).
+Hecho por [Steven Quintana](https://msquintana.com) · Atlas Técnico & Ligadura Editorial SQ.

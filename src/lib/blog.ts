@@ -41,6 +41,12 @@ export function formatDate(date: Date, lang: Lang) {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 }
 
+export function formatYearMonth(date: Date) {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  return `${year}.${month}`;
+}
+
 // Blog URLs. English chrome lives at /blog, Spanish chrome at /es/blog.
 export const blogUrl = (lang: Lang, path = '') => getRelativeLocaleUrl(lang, `blog/${path}`);
 export const postUrl = (lang: Lang, post: Post) => blogUrl(lang, `${post.id}/`);

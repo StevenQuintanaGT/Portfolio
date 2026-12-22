@@ -4,20 +4,25 @@ import { getPosts, type Post } from '../../lib/blog';
 import { renderOgImage, type OgCard } from '../../lib/og';
 import { ui, type Lang } from '../../i18n/ui';
 
-// One preview image per page type, built as static PNGs:
-//   /og/home-en.png  /og/home-es.png  /og/blog-en.png  /og/blog-es.png
-//   /og/blog/<post-id>.png  (one per article)
 export async function getStaticPaths() {
   const cards: { path: string; card: OgCard }[] = [];
 
   for (const lang of ['en', 'es'] as Lang[]) {
     cards.push({
       path: `home-${lang}`,
-      card: { command: 'whoami', title: site.name, subtitle: ui[lang]['hero.role'] },
+      card: {
+        eyebrow: ui[lang]['hero.role'],
+        title: site.name,
+        subtitle: ui[lang]['hero.tagline'],
+      },
     });
     cards.push({
       path: `blog-${lang}`,
-      card: { command: 'ls ~/blog', title: `Blog — ${site.name}`, subtitle: ui[lang]['blog.description'] },
+      card: {
+        eyebrow: `${ui[lang]['nav.writing']} · ${ui[lang]['hero.role']}`,
+        title: ui[lang]['blog.metaTitle'],
+        subtitle: ui[lang]['blog.description'],
+      },
     });
   }
 
@@ -26,7 +31,7 @@ export async function getStaticPaths() {
     cards.push({
       path: `blog/${post.id}`,
       card: {
-        command: `cat ${post.id}.md`,
+        eyebrow: `${post.data.date.getUTCFullYear()}.${String(post.data.date.getUTCMonth() + 1).padStart(2, '0')} · ${site.name}`,
         title: post.data.title,
         subtitle: post.data.description,
         tags: post.data.tags,

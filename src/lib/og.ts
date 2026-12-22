@@ -1,66 +1,74 @@
-// Builds the 1200×630 Open Graph images (link previews on LinkedIn and others)
-// at build time: satori lays out the card as SVG, resvg turns it into a PNG.
+// Generates 1200×630 Open Graph cards ("Atlas Técnico" — #000000, Newsreader, JetBrains Mono, black hole)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
-const PAD = 48;
+const PAD_X = 64;
+const PAD_Y = 48;
+const INNER_W = OG_WIDTH - PAD_X * 2;
+const INNER_H = OG_HEIGHT - PAD_Y * 2;
 
-// Same palette as Enlace compacto v2 / global.css
 const c = {
-  bg: '#070B14',
-  surface: '#0F172A',
-  line: '#24324B',
-  ink: '#94A3B8',
-  inkStrong: '#F8FAFC',
-  accent: '#A78BFA',
-  cyan: '#22D3EE',
-  green: '#34D399',
+  bg: '#000000',
+  textPrimary: '#EAEAE6',
+  textSecondary: '#888885',
+  textMuted: '#585855',
+  border: 'rgba(255, 255, 255, 0.18)',
+  accent: '#FFFFFF',
 };
 
 export interface OgCard {
-  // Small terminal line above the title, e.g. "cat dns-cloudflare.md"
-  command: string;
+  eyebrow: string;
   title: string;
   subtitle?: string;
   tags?: string[];
 }
 
-// Files are read from the project, so the build works the same on any machine
 const root = process.cwd();
 const fontFile = (pkg: string, file: string) =>
   fs.readFile(path.join(root, 'node_modules', '@fontsource', pkg, 'files', file));
 
-let assets: Promise<{ fonts: Parameters<typeof satori>[1]['fonts']; logo: string }> | undefined;
+let assets: Promise<{ fonts: Parameters<typeof satori>[1]['fonts']; blackhole: string }> | undefined;
 
 function loadAssets() {
   assets ??= (async () => {
-    const [monoBold, monoRegular, monoBoldExt, inter, interExt, logo] = await Promise.all([
-      fontFile('jetbrains-mono', 'jetbrains-mono-latin-700-normal.woff'),
+    const [
+      serifReg,
+      serifExt,
+      monoReg,
+      monoExt,
+      interReg,
+      interExt,
+      blackholePng,
+    ] = await Promise.all([
+      fontFile('newsreader', 'newsreader-latin-400-normal.woff'),
+      fontFile('newsreader', 'newsreader-latin-ext-400-normal.woff'),
       fontFile('jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff'),
-      fontFile('jetbrains-mono', 'jetbrains-mono-latin-ext-700-normal.woff'),
+      fontFile('jetbrains-mono', 'jetbrains-mono-latin-ext-400-normal.woff'),
       fontFile('inter', 'inter-latin-400-normal.woff'),
       fontFile('inter', 'inter-latin-ext-400-normal.woff'),
-      fs.readFile(path.join(root, 'public', 'brand', 'symbol.svg')),
+      sharp(path.join(root, 'public', 'brand', 'symbol.png')).resize(320, 320).png().toBuffer(),
     ]);
+
     return {
       fonts: [
-        { name: 'JetBrains Mono', data: monoBold, weight: 700, style: 'normal' },
-        { name: 'JetBrains Mono', data: monoBoldExt, weight: 700, style: 'normal' },
-        { name: 'JetBrains Mono', data: monoRegular, weight: 400, style: 'normal' },
-        { name: 'Inter', data: inter, weight: 400, style: 'normal' },
+        { name: 'Newsreader', data: serifReg, weight: 400, style: 'normal' },
+        { name: 'Newsreader', data: serifExt, weight: 400, style: 'normal' },
+        { name: 'JetBrains Mono', data: monoReg, weight: 400, style: 'normal' },
+        { name: 'JetBrains Mono', data: monoExt, weight: 400, style: 'normal' },
+        { name: 'Inter', data: interReg, weight: 400, style: 'normal' },
         { name: 'Inter', data: interExt, weight: 400, style: 'normal' },
       ],
-      logo: `data:image/svg+xml;base64,${logo.toString('base64')}`,
+      blackhole: `data:image/png;base64,${blackholePng.toString('base64')}`,
     };
   })();
   return assets;
 }
 
-// Tiny element helper so the layout reads like HTML without needing JSX
 interface Node {
   type: string;
   props: Record<string, unknown>;
@@ -71,15 +79,15 @@ function h(type: string, style: Record<string, unknown>, ...children: Child[]): 
   return { type, props: { style, children: kids.length === 1 ? kids[0] : kids } };
 }
 
-// Long titles get a smaller size so they fit in three lines
 function titleSize(title: string) {
-  if (title.length > 70) return 52;
-  if (title.length > 45) return 60;
-  return 72;
+  if (title.length > 68) return 44;
+  if (title.length > 42) return 52;
+  if (title.length > 24) return 62;
+  return 76;
 }
 
 export async function renderOgImage(card: OgCard) {
-  const { fonts, logo } = await loadAssets();
+  const { fonts, blackhole } = await loadAssets();
 
   const tree = h(
     'div',
@@ -87,108 +95,162 @@ export async function renderOgImage(card: OgCard) {
       width: OG_WIDTH,
       height: OG_HEIGHT,
       display: 'flex',
-      padding: PAD,
+      padding: `${PAD_Y}px ${PAD_X}px`,
       background: c.bg,
-      fontFamily: 'JetBrains Mono',
+      color: c.textPrimary,
+      overflow: 'hidden',
     },
-    // Terminal window
+    // Explicit inner container so top/bottom rules, content, and SQ monogram fit precisely within margins
     h(
       'div',
       {
+        width: INNER_W,
+        height: INNER_H,
         display: 'flex',
         flexDirection: 'column',
-        // Explicit size: percentages here ignore the outer padding
-        width: OG_WIDTH - 2 * PAD,
-        height: OG_HEIGHT - 2 * PAD,
-        background: c.surface,
-        border: `2px solid ${c.line}`,
-        borderRadius: 20,
-        overflow: 'hidden',
+        justifyContent: 'space-between',
       },
-      // Brand top accent bar
-      h('div', {
-        display: 'flex',
-        flexShrink: 0,
-        width: '100%',
-        height: 4,
-        background: `linear-gradient(90deg, ${c.accent}, ${c.cyan})`,
-      }),
-      // Title bar
+      // Top star-chart rule
       h(
         'div',
         {
           display: 'flex',
-          flexShrink: 0,
           alignItems: 'center',
-          gap: 12,
-          padding: '18px 28px',
-          borderBottom: `2px solid ${c.line}`,
+          width: INNER_W,
+          gap: 14,
         },
-        h('div', { display: 'flex', fontSize: 24, fontWeight: 700, color: c.cyan }, '>_'),
-        h('div', { display: 'flex', fontSize: 22, color: c.ink }, 'steven@msquintana: ~'),
-      ),
-      // Body
-      h(
-        'div',
-        { display: 'flex', flexDirection: 'column', flex: 1, padding: '32px 52px 32px' },
-        h(
-          'div',
-          { display: 'flex', fontSize: 26, color: c.ink, marginBottom: 16 },
-          h('span', { color: c.green, marginRight: 14 }, '$'),
-          card.command,
-        ),
+        h('div', { display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 16, color: c.textMuted }, '+'),
+        h('div', { display: 'flex', flex: 1, height: 1, background: c.border }),
         h(
           'div',
           {
             display: 'flex',
-            fontSize: titleSize(card.title),
-            fontWeight: 700,
-            lineHeight: 1.15,
-            color: c.inkStrong,
-            maxHeight: 220,
-            overflow: 'hidden',
+            fontFamily: 'JetBrains Mono',
+            fontSize: 14,
+            letterSpacing: '0.16em',
+            color: c.textSecondary,
           },
-          card.title,
+          'MSQUINTANA.COM',
         ),
-        card.subtitle &&
+        h('div', { display: 'flex', width: 32, height: 1, background: c.border }),
+        h('div', { display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 16, color: c.textMuted }, '+'),
+      ),
+      // Main 2-column row: editorial text left, official SQ Editorial Ligature right
+      h(
+        'div',
+        {
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          width: INNER_W,
+          flex: 1,
+          gap: 48,
+          paddingBlock: 16,
+        },
+        h(
+          'div',
+          {
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            width: 680,
+          },
           h(
             'div',
             {
               display: 'flex',
-              marginTop: 18,
-              fontFamily: 'Inter',
-              fontSize: 28,
-              lineHeight: 1.38,
-              color: c.ink,
-              maxHeight: 80,
-              overflow: 'hidden',
+              fontFamily: 'JetBrains Mono',
+              fontSize: 17,
+              letterSpacing: '0.18em',
+              color: c.textSecondary,
+              marginBottom: 20,
             },
-            card.subtitle,
+            card.eyebrow.toUpperCase(),
           ),
-        // Footer: tags on the left, logo and domain on the right
-        h(
-          'div',
-          { display: 'flex', alignItems: 'center', marginTop: 'auto', paddingTop: 16, gap: 16 },
           h(
             'div',
-            { display: 'flex', gap: 10, flex: 1, overflow: 'hidden' },
-            ...(card.tags ?? []).slice(0, 3).map((tag) =>
-              h(
-                'div',
-                {
-                  display: 'flex',
-                  padding: '5px 13px',
-                  border: `2px solid ${c.line}`,
-                  borderRadius: 8,
-                  fontSize: 20,
-                  color: c.accent,
-                },
-                `#${tag}`,
-              ),
-            ),
+            {
+              display: 'flex',
+              fontFamily: 'Newsreader',
+              fontSize: titleSize(card.title),
+              lineHeight: 1.08,
+              letterSpacing: '-0.02em',
+              color: c.textPrimary,
+              maxHeight: 220,
+              overflow: 'hidden',
+            },
+            card.title,
           ),
-          { type: 'img', props: { src: logo, width: 52, height: 52 } },
-          h('div', { display: 'flex', fontSize: 26, fontWeight: 700, color: c.accent }, 'msquintana.com'),
+          card.subtitle &&
+            h(
+              'div',
+              {
+                display: 'flex',
+                marginTop: 20,
+                fontFamily: 'Inter',
+                fontSize: 21,
+                lineHeight: 1.5,
+                color: c.textSecondary,
+                maxHeight: 98,
+                overflow: 'hidden',
+              },
+              card.subtitle,
+            ),
+        ),
+        {
+          type: 'img',
+          props: {
+            src: blackhole,
+            width: 310,
+            height: 310,
+            style: {
+              flexShrink: 0,
+              opacity: 0.96,
+            },
+          },
+        },
+      ),
+      // Bottom tags + star-chart rule
+      h(
+        'div',
+        {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 16,
+          width: INNER_W,
+        },
+        card.tags && card.tags.length > 0
+          ? h(
+              'div',
+              { display: 'flex', gap: 10 },
+              ...card.tags.slice(0, 3).map((tag) =>
+                h(
+                  'div',
+                  {
+                    display: 'flex',
+                    padding: '4px 12px',
+                    border: `1px solid ${c.border}`,
+                    fontFamily: 'JetBrains Mono',
+                    fontSize: 13,
+                    letterSpacing: '0.12em',
+                    color: c.textSecondary,
+                  },
+                  tag.toUpperCase(),
+                ),
+              ),
+            )
+          : false,
+        h(
+          'div',
+          {
+            display: 'flex',
+            alignItems: 'center',
+            width: INNER_W,
+            gap: 14,
+          },
+          h('div', { display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 16, color: c.textMuted }, '+'),
+          h('div', { display: 'flex', flex: 1, height: 1, background: c.border }),
+          h('div', { display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 16, color: c.textMuted }, '+'),
         ),
       ),
     ),

@@ -4,7 +4,13 @@ function setupContents() {
 
   const sections = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
     .flatMap((link) => {
-      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      let id = '';
+      try {
+        id = decodeURIComponent(link.hash.slice(1));
+      } catch {
+        return [];
+      }
+      const heading = id ? document.getElementById(id) : null;
       return heading ? [{ link, heading }] : [];
     });
   if (!sections.length) return;

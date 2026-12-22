@@ -25,31 +25,48 @@ function headingSlug(text) {
     .replace(/\s+/g, '-');
 }
 
+function isInsideDir(baseDir, targetPath) {
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(targetPath);
+  return resolvedTarget.startsWith(resolvedBase + path.sep);
+}
+
 // A post is either blog/<slug>.md or blog/<slug>/index.md
 function postExists(slug) {
+  if (!slug || slug === '.' || slug === '..' || /[/\\]/.test(slug)) return false;
+  const filePath = path.join(BLOG_DIR, `${slug}.md`);
+  const indexPath = path.join(BLOG_DIR, slug, 'index.md');
   return (
-    fs.existsSync(path.join(BLOG_DIR, `${slug}.md`)) ||
-    fs.existsSync(path.join(BLOG_DIR, slug, 'index.md'))
+    (isInsideDir(BLOG_DIR, filePath) && fs.existsSync(filePath)) ||
+    (isInsideDir(BLOG_DIR, indexPath) && fs.existsSync(indexPath))
   );
 }
 
 function toImage(target, label, fileURL) {
   // Obsidian may write the path from the vault root ("09 Blog/post/img.png") or just
-  // the name ("img.png"). Either way the image must sit next to the post, so use the name.
+  // the name ("img.png"). Either way the image must sit inside the post's folder.
   let file = target.trim();
   if (fileURL) {
-    const dir = path.dirname(fileURLToPath(fileURL));
-    if (!fs.existsSync(path.join(dir, file))) file = path.basename(file);
-    if (!fs.existsSync(path.join(dir, file))) {
+    const dir = path.resolve(path.dirname(fileURLToPath(fileURL)));
+    const directCandidate = path.resolve(dir, file);
+    if (!isInsideDir(dir, directCandidate) || !fs.existsSync(directCandidate)) {
+      file = path.basename(file);
+    }
+    const finalCandidate = path.resolve(dir, file);
+    if (!isInsideDir(dir, finalCandidate) || !fs.existsSync(finalCandidate)) {
       throw new Error(
-        `[wikilinks] "${file}" no está junto al artículo (${path.relative(process.cwd(), dir)}). ` +
+        `[wikilinks] "${path.basename(file)}" no está junto al artículo (${path.relative(process.cwd(), dir)}). ` +
           'Mueve la imagen a la carpeta del artículo.',
       );
     }
+    file = path.relative(dir, finalCandidate).split(path.sep).join('/');
+  } else {
+    file = path.basename(file);
   }
   // "|300" or "|300x200" is an Obsidian size, not alt text
   const alt = label && !/^\d+(x\d+)?$/.test(label.trim()) ? label.trim() : path.parse(file).name;
-  return { type: 'image', url: `./${encodeURI(file)}`, alt };
+  const encodedPath = file.split('/').map(encodeURIComponent).join('/');
+  return { type: 'image', url: `./${encodedPath}`, alt };
 }
 
 function toLink(target, label) {
@@ -58,7 +75,7 @@ function toLink(target, label) {
   const text = label?.trim() || heading?.trim() || slug;
   if (!postExists(slug)) return { type: 'text', value: text };
   // Relative, so it stays in the same language: /blog/a/ → /blog/b/, /es/blog/a/ → /es/blog/b/
-  const url = `../${slug}/${heading ? `#${headingSlug(heading)}` : ''}`;
+  const url = `../${encodeURIComponent(slug)}/${heading ? `#${encodeURIComponent(headingSlug(heading))}` : ''}`;
   return { type: 'link', url, children: [{ type: 'text', value: text }] };
 }
 

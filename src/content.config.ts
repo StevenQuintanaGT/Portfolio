@@ -2,23 +2,44 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Restrict external links to http(s) so javascript:/data:/file: URIs fail at build time
+const safeHttpUrl = z
+  .string()
+  .url()
+  .refine((val) => {
+    try {
+      const { protocol } = new URL(val);
+      return protocol === 'https:' || protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }, 'URL must use http:// or https://');
+
 // One Markdown file per project and language:
 // src/content/projects/en/<name>.md and src/content/projects/es/<name>.md
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
+    summary: z.string().optional(),
     problem: z.string(),
     result: z.string(),
     tools: z.array(z.string()),
+    shortTags: z.array(z.string()).optional(),
     category: z.string().optional(),
-    cover: z.string().optional(),
+    cover: z
+      .string()
+      .regex(/^\/(?!\/)[^\s"'<>]+$/, 'cover must be a local root-relative path')
+      .optional(),
     promo: z.enum(['agroclima']).optional(),
     highlights: z.array(z.object({ title: z.string(), detail: z.string() })).min(1).optional(),
     // Source code, live site/download, and optional blog post slug. Each one shows as a button when set.
-    repo: z.string().url().optional(),
-    demo: z.string().url().optional(),
-    article: z.string().optional(),
+    repo: safeHttpUrl.optional(),
+    demo: safeHttpUrl.optional(),
+    article: z
+      .string()
+      .regex(/^[a-z0-9-]+$/i, 'article must be a valid blog slug')
+      .optional(),
     order: z.number().default(99),
     // Drafts stay hidden until you fill them in.
     draft: z.boolean().default(false),

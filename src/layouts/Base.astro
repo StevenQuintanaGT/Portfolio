@@ -1,22 +1,24 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import { site } from '../config';
 import { languages, useTranslations, type Lang } from '../i18n/ui';
 import '../styles/global.css';
 
 interface Props {
   lang: Lang;
-  // Defaults to the home page title and description
   title?: string;
   description?: string;
-  // Path of the preferred URL for this content (defaults to the current page)
   canonical?: string;
-  // Path of this page in each language (defaults to the home pages)
   alternates?: Partial<Record<Lang, string>>;
   ogType?: 'website' | 'article';
-  // Preview image path, from src/pages/og (defaults to the home card)
   ogImage?: string;
-  // Language of the main content, when it differs from the interface (blog posts)
   contentLang?: Lang;
   published?: Date;
   modified?: Date;
@@ -32,7 +34,7 @@ const {
     Object.keys(languages).map((l) => [l, getRelativeLocaleUrl(l)]),
   ) as Record<Lang, string>,
   ogType = 'website',
-  ogImage = `/og/home-${lang}.png`,
+  ogImage = '/images/og-image.png',
   contentLang = lang,
   published,
   modified,
@@ -52,11 +54,10 @@ const ogLocale = { en: 'en_US', es: 'es_GT' }[contentLang];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="theme-color" content="#070B14" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
@@ -74,7 +75,7 @@ const ogLocale = { en: 'en_US', es: 'es_GT' }[contentLang];
       href={new URL('rss.xml', Astro.site)}
     />
 
-    <!-- Open Graph: how the link looks when shared on LinkedIn and other sites -->
+    <!-- Open Graph / Twitter Card -->
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -89,23 +90,18 @@ const ogLocale = { en: 'en_US', es: 'es_GT' }[contentLang];
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     {tags.map((tag) => <meta property="article:tag" content={tag} />)}
-    <!-- Extra tags from the page, e.g. structured data -->
     <slot name="head" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
-    />
   </head>
   <body>
-    <div class="site-atmosphere" aria-hidden="true"></div>
+    <canvas class="starfield-canvas" data-starfield aria-hidden="true"></canvas>
     <slot />
     <script>
       import '../scripts/motion';
+      import '../scripts/starfield';
     </script>
   </body>
 </html>

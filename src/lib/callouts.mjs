@@ -72,7 +72,7 @@ function makeIcon(iconKey) {
       {
         type: 'element',
         tagName: 'path',
-        properties: { d: ICONS[iconKey] ?? ICONS.info },
+        properties: { d: Object.hasOwn(ICONS, iconKey) ? ICONS[iconKey] : ICONS.info },
         children: [],
       },
     ],
@@ -142,12 +142,14 @@ export const callouts = {
 
       const rawType = match[1].toLowerCase();
       const fold = match[2];
-      const meta = TYPES[rawType] ?? {
-        tone: 'info',
-        icon: 'info',
-        es: rawType.charAt(0).toUpperCase() + rawType.slice(1),
-        en: rawType.charAt(0).toUpperCase() + rawType.slice(1),
-      };
+      const meta = Object.hasOwn(TYPES, rawType)
+        ? TYPES[rawType]
+        : {
+            tone: 'info',
+            icon: 'info',
+            es: rawType.charAt(0).toUpperCase() + rawType.slice(1),
+            en: rawType.charAt(0).toUpperCase() + rawType.slice(1),
+          };
 
       const lang = ctx.data.astro?.frontmatter?.lang === 'en' ? 'en' : 'es';
       const { titleNodes, bodyNodes } = splitFirstParagraph(first, match[0].length);

@@ -1,127 +1,59 @@
-import { setupHeroField } from './hero-field';
-
 const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-const playHeroField = setupHeroField();
-
 const allowsMotion = () => prefersMotion.matches;
-
-function syncMotion() {
-  const playing = allowsMotion();
-  document.documentElement.dataset.motion = playing ? 'playing' : 'paused';
-  playHeroField?.(playing);
-}
-
-async function heroIntro() {
-  const command = document.querySelector<HTMLElement>('[data-hero-cmd]');
-  const cursor = document.querySelector('[data-hero-cursor]');
-  if (!command || !allowsMotion()) {
-    cursor?.remove();
-    return;
-  }
-
-  const text = command.textContent ?? '';
-  command.textContent = '';
-  for (const character of text) {
-    if (!allowsMotion()) {
-      command.textContent = text;
-      break;
-    }
-    command.textContent += character;
-    await new Promise((resolve) => setTimeout(resolve, 84));
-  }
-  cursor?.remove();
-}
 
 function setupReveals() {
   if (!('IntersectionObserver' in window)) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-
-      observer.unobserve(target);
-      if (allowsMotion() && !target.matches(':focus-within')) {
-        target.classList.add('is-revealed');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (allowsMotion() && !target.matches(':focus-within')) {
+          target.classList.add('is-revealed');
+        }
       }
-    }
-  }, { rootMargin: '0px 0px -9% 0px' });
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
 
   document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
 }
 
-function setupPointerEffects() {
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  document.querySelectorAll<HTMLElement>('[data-reactive]').forEach((element) => {
-    let frame = 0;
-
-    element.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse' || !finePointer.matches || !allowsMotion()) return;
-
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const bounds = element.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
-        element.style.setProperty('--pointer-x', `${x * 100}%`);
-        element.style.setProperty('--pointer-y', `${y * 100}%`);
-        element.style.setProperty('--pan-x', `${(0.5 - x) * 10}px`);
-        element.style.setProperty('--pan-y', `${(0.5 - y) * 10}px`);
-      });
-    }, { passive: true });
-
-    element.addEventListener('pointerleave', () => {
-      cancelAnimationFrame(frame);
-      element.style.removeProperty('--pan-x');
-      element.style.removeProperty('--pan-y');
-    });
-  });
-}
-
 function setupActiveNav() {
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav .links a'))
-    .filter((link) => link.hash && link.pathname === location.pathname);
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.site-header .nav-links a')).filter(
+    (link) => link.hash && link.pathname === location.pathname,
+  );
   if (!links.length || !('IntersectionObserver' in window)) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    const entry = entries.find((candidate) => candidate.isIntersecting);
-    if (!entry) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.find((candidate) => candidate.isIntersecting);
+      if (!entry) return;
 
-    for (const link of links) {
-      if (link.hash === `#${entry.target.id}`) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
+      for (const link of links) {
+        if (link.hash === `#${entry.target.id}`) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       }
-    }
-  }, { rootMargin: '-18% 0px -66% 0px' });
+    },
+    { rootMargin: '-20% 0px -65% 0px' },
+  );
 
-  document.querySelectorAll('main > section').forEach((section) => observer.observe(section));
+  document.querySelectorAll('main > section[id]').forEach((section) => observer.observe(section));
 }
 
 function setupScrollProgress() {
   const bar = document.querySelector<HTMLElement>('[data-progress]');
-  const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-timeline-stop]'));
-  const markers = stops.map((stop) => stop.querySelector<HTMLElement>('.marker'));
-  let frame = 0;
+  if (!bar) return;
 
+  let frame = 0;
   const update = () => {
     frame = 0;
-    const height = window.innerHeight;
-    const max = document.documentElement.scrollHeight - height;
-    const readingLine = height * 0.58;
-    const positions = markers.map((marker) => marker?.getBoundingClientRect().top ?? 0);
-    const active = Math.max(0, positions.findLastIndex((position) => position <= readingLine));
-    const animate = allowsMotion();
-
-    if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-    stops.forEach((stop, index) => {
-      stop.toggleAttribute('data-timeline-active', index === active);
-      if (index >= stops.length - 1) return;
-
-      const span = Math.max(1, positions[index + 1] - positions[index]);
-      const progress = Math.max(0, Math.min(1, (readingLine - positions[index]) / span));
-      stop.style.setProperty('--segment-progress', String(animate ? progress : Number(index < active)));
-    });
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
   };
 
   const schedule = () => {
@@ -132,16 +64,40 @@ function setupScrollProgress() {
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
-  return schedule;
 }
 
-const refreshScroll = setupScrollProgress();
-prefersMotion.addEventListener('change', () => {
-  syncMotion();
-  refreshScroll();
-});
-syncMotion();
-heroIntro();
+function setupCopyEmailButtons() {
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+  if (!buttons.length || !navigator.clipboard?.writeText) return;
+
+  buttons.forEach((button) => {
+    const label = button.querySelector<HTMLElement>('[data-copy-label]');
+    const { copyEmail, ready, copied, failed } = button.dataset;
+    if (!label || !copyEmail) return;
+
+    let resetTimer = 0;
+    button.hidden = false;
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copyEmail);
+        label.textContent = copied ?? 'Copied ✓';
+        button.dataset.copyState = 'copied';
+      } catch {
+        label.textContent = failed ?? 'Error';
+        button.dataset.copyState = 'failed';
+      }
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        delete button.dataset.copyState;
+        label.textContent = ready ?? '';
+      }, 2400);
+    });
+  });
+}
+
 setupReveals();
-setupPointerEffects();
 setupActiveNav();
+setupScrollProgress();
+setupCopyEmailButtons();

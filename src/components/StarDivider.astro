@@ -1,0 +1,40 @@
+---
+// Divisor "Carta Estelar": línea 1px con gradiente sutil de luz rematada con (+)
+---
+
+<div class="container">
+  <div class="star-divider" role="separator" aria-hidden="true">
+    <span class="cross">+</span>
+    <span class="rule"></span>
+    <span class="cross">+</span>
+  </div>
+</div>
+
+<style>
+  .star-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    user-select: none;
+  }
+
+  .cross {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--text-muted);
+  }
+
+  .rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.09) 100%
+    );
+  }
+</style>

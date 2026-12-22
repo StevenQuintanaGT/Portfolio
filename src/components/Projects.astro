@@ -1,7 +1,7 @@
 ---
 import SectionTitle from './SectionTitle.astro';
-import ProjectCard from './ProjectCard.astro';
-import { getProjects, projectAnchor } from '../lib/projects';
+import { blogUrl } from '../lib/blog';
+import { getProjects } from '../lib/projects';
 import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -10,98 +10,212 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
 const projects = await getProjects(lang);
+
+const rows = projects.map(({ data }, i) => {
+  const href = data.article
+    ? blogUrl(lang, `${data.article}/`)
+    : data.repo ?? data.demo ?? '#contact';
+  const isExternal = !data.article && Boolean(data.repo || data.demo);
+  const tagItems = data.shortTags ?? data.tools.slice(0, 2);
+  const description = data.summary ?? `${data.problem} ${data.result}`;
+
+  return {
+    index: String(i + 1).padStart(2, '0'),
+    title: data.title,
+    description,
+    tagItems,
+    href,
+    isExternal,
+  };
+});
 ---
 
-<section id="projects" class="section">
+<section id="projects" class="section" aria-labelledby="heading-projects">
   <div class="container">
-    <SectionTitle title={t('projects.heading')} eyebrow="ls ~/projects" />
-    {projects.length > 1 && (
-      <nav class="project-jumps" data-project-jumps aria-label={t('projects.jump')} data-reveal>
-        {projects.map(({ id, data }, i) => (
-          <a href={`#${projectAnchor(id)}`}>
-            <span class="jump-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            {data.title}
+    <SectionTitle index="01" title={t('projects.heading')} id="heading-projects" />
+
+    <ol class="project-index">
+      {rows.map(({ index, title, description, tagItems, href, isExternal }) => (
+        <li data-reveal>
+          <a
+            class="project-row"
+            href={href}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+          >
+            <span class="col-index">{index}</span>
+            <h3 class="col-title">{title}</h3>
+            <p class="col-desc">{description}</p>
+            <span class="col-meta">
+              <span class="col-tags">
+                {tagItems.map((tag) => (
+                  <span class="mini-tag">{tag}</span>
+                ))}
+              </span>
+              <span class="col-arrow" aria-hidden="true">{isExternal ? '↗' : '→'}</span>
+            </span>
           </a>
-        ))}
-      </nav>
-    )}
-    <div class="grid">
-      {
-        projects.map((project, i) => (
-          <ProjectCard
-            lang={lang}
-            projectId={project.id}
-            index={i + 1}
-            {...project.data}
-            featured={i === 0}
-          />
-        ))
-      }
-    </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
-<script>
-  const jumps = document.querySelectorAll<HTMLAnchorElement>('[data-project-jumps] a');
-  if (jumps.length) {
-    const markSelection = () => {
-      for (const link of jumps) {
-        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    };
-    markSelection();
-    window.addEventListener('hashchange', markSelection);
-  }
-</script>
-
 <style>
-  .project-jumps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
+  .project-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-subtle);
   }
 
-  .project-jumps a {
+  .project-index li {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .project-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: baseline;
+    padding-block: clamp(22px, 3vw, 30px);
+    padding-inline: clamp(8px, 1.4vw, 18px);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.22s ease;
+  }
+
+  .project-row::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 2px;
+    content: '';
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.24s var(--ease-out);
+  }
+
+  .project-row:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 68%, transparent 100%);
+  }
+
+  .project-row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .col-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    transition: color 0.18s ease;
+  }
+
+  .col-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.22rem, 2vw, 1.42rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--text-primary);
+    transition: color 0.18s ease, transform 0.22s var(--ease-out);
+  }
+
+  .col-desc {
+    grid-column: 2;
+    margin: 0;
+    max-width: none;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.64;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .col-meta {
+    grid-column: 2;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 5px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgb(10 15 25 / 0.8);
-    color: var(--ink);
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
   }
 
-  .jump-index {
-    color: var(--accent-2);
-    font: 0.75rem/1 var(--font-mono);
-    opacity: 0.85;
+  .col-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
-  .project-jumps a:hover,
-  .project-jumps a[aria-current] {
-    border-color: rgb(167 139 250 / 0.42);
-    background: rgb(167 139 250 / 0.12);
-    color: var(--ink-strong);
+  .mini-tag {
+    padding: 2px 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.02);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    transition: border-color 0.18s ease, color 0.18s ease;
   }
 
-  .grid {
-    display: grid;
-    gap: 16px;
+  .col-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: color 0.18s ease, transform 0.2s var(--ease-out);
   }
 
-  @media (min-width: 760px) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
+  .project-row:hover .col-index {
+    color: var(--text-primary);
+  }
+
+  .project-row:hover .col-title {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .project-row:hover .mini-tag {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .project-row:hover .col-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 860px) {
+    .project-row {
+      grid-template-columns: 3.2rem minmax(195px, 1.05fr) minmax(0, 1.65fr) minmax(200px, auto);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .col-index {
+      padding-top: 5px;
+    }
+
+    .col-desc {
+      grid-column: auto;
+      padding-top: 2px;
+    }
+
+    .col-meta {
+      grid-column: auto;
+      justify-content: flex-end;
+      margin-top: 0;
+      padding-top: 3px;
+      white-space: nowrap;
     }
   }
 </style>

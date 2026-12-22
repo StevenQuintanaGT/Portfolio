@@ -1,53 +1,57 @@
 ---
 interface Props {
+  index: string;
   title: string;
-  eyebrow?: string;
+  id?: string;
 }
 
-const { title, eyebrow } = Astro.props;
+const { index, title, id } = Astro.props;
 ---
 
-<div class="section-heading" data-reveal>
-  {eyebrow && (
-    <p class="eyebrow" aria-hidden="true">
-      <span class="prompt">$</span> {eyebrow}
-    </p>
-  )}
-  <h2>{title}</h2>
-</div>
+<header class="section-head" data-reveal>
+  <div class="head-left">
+    <span class="section-index" aria-hidden="true">{index}</span>
+    <h2 id={id}>{title}</h2>
+  </div>
+  <div class="head-right">
+    <slot />
+  </div>
+</header>
 
 <style>
-  .section-heading {
-    margin: 0 0 clamp(24px, 4vw, 44px);
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: clamp(28px, 4vw, 44px);
   }
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0 0 10px;
-    padding: 3px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgb(11 17 32 / 0.8);
-    color: var(--accent-2);
-    font: 0.75rem/1.4 var(--font-mono);
-    letter-spacing: 0.02em;
+  .head-left {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(14px, 2.2vw, 24px);
+  }
+
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    min-width: 2.2ch;
   }
 
   h2 {
-    display: flex;
-    align-items: center;
-    gap: clamp(12px, 2vw, 22px);
     margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
   }
 
-  h2::before {
-    flex: 0 0 clamp(14px, 2vw, 24px);
-    height: 3px;
-    border-radius: 999px;
-    content: '';
-    background: var(--grad);
-    box-shadow: 0 0 14px rgb(34 211 238 / 0.36);
+  .head-right:empty {
+    display: none;
   }
 </style>

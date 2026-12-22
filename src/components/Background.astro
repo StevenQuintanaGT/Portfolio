@@ -1,0 +1,425 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { site } from '../config';
+import { getCredentials, getEducation, getExperience, skills, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const experience = getExperience(lang);
+const education = getEducation(lang);
+const { completed, inProgress } = getCredentials(lang);
+
+const stackGroups = [
+  { label: t('skills.cloud'), items: skills.cloud.join(' · ') },
+  { label: t('skills.security'), items: [...skills.security, t('skills.ipv4')].join(' · ') },
+  { label: t('skills.systems'), items: skills.systems.join(' · ') },
+];
+---
+
+<section id="background" class="section" aria-labelledby="heading-background">
+  <div class="container">
+    <SectionTitle index="03" title={t('background.heading')} id="heading-background" />
+
+    <!-- Banda superior balanceada: Perfil editorial | Stack técnico -->
+    <div class="intro-band" data-reveal>
+      <div class="intro-copy">
+        <p class="editorial-note">{t('background.p1')}</p>
+        <p class="meta-line">
+          <span>{t('background.location')}</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>{t('background.languages')}</span>
+        </p>
+      </div>
+
+      <dl class="stack-list">
+        {stackGroups.map(({ label, items }) => (
+          <div class="stack-row">
+            <dt>{label}</dt>
+            <dd>{items}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- Banda inferior simétrica: Trayectoria (Experiencia + Universidad) | Placa única de Certificaciones -->
+    <div class="detail-grid">
+      <div class="career-col" data-reveal>
+        <div class="block">
+          <h3 class="sub-label">{t('experience.heading')}</h3>
+          <ol class="timeline">
+            {experience.map(({ title, employer, period, summary }, idx) => (
+              <li class:list={['tl-item', { 'tl-active': idx === 0 }]}>
+                <p class="tl-meta">
+                  <span>{period}</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>{employer}</span>
+                </p>
+                <h4>{title}</h4>
+                <p class="tl-summary">{summary}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="block">
+          <h3 class="sub-label">{t('education.heading')}</h3>
+          <ol class="timeline">
+            {education.map(({ title, school, period, active }) => (
+              <li class:list={['tl-item', { 'tl-active': active }]}>
+                <p class="tl-meta">{period}</p>
+                <h4>{title}</h4>
+                <p class="tl-school">{school}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div class="certs-col" data-reveal>
+        <div class="certs-head">
+          <h3 class="sub-label">{t('certs.heading')}</h3>
+          <a class="credly-link" href={site.credly} target="_blank" rel="noopener noreferrer">
+            <span>{t('certs.credly')}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="certs-group">
+          <p class="group-tag">{t('certs.completed')}</p>
+          <ul class="cred-list">
+            {completed.map(({ name, issuer, meta }) => (
+              <li class="cred-item">
+                <div class="cred-main">
+                  <h4>{name}</h4>
+                  <p class="cred-issuer">{issuer}</p>
+                </div>
+                <span class="cred-meta-plain">{meta}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="certs-group certs-group-next">
+          <p class="group-tag">{t('certs.inProgress')}</p>
+          <ul class="cred-list">
+            {inProgress.map(({ name, issuer, meta }) => (
+              <li class="cred-item">
+                <div class="cred-main">
+                  <h4>{name}</h4>
+                  <p class="cred-issuer">{issuer}</p>
+                </div>
+                <span class="cred-badge-active">
+                  <span class="badge-dot" aria-hidden="true">●</span>
+                  {meta}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Banda superior: Perfil + Stack alineados horizontalmente */
+  .intro-band {
+    display: grid;
+    gap: clamp(24px, 4vw, 52px);
+    padding-bottom: clamp(32px, 4.5vw, 48px);
+    margin-bottom: clamp(32px, 4.5vw, 48px);
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+
+  @media (min-width: 860px) {
+    .intro-band {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+
+  .editorial-note {
+    margin: 0 0 16px;
+    color: var(--text-primary);
+    font-size: 1.04rem;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .sep {
+    color: var(--text-muted);
+  }
+
+  .stack-list {
+    margin: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .stack-row {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 10px 18px;
+    padding-block: 11px;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: baseline;
+  }
+
+  .stack-row dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .stack-row dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  /* Banda inferior: 2 columnas equilibradas */
+  .detail-grid {
+    display: grid;
+    gap: clamp(36px, 5vw, 56px);
+    align-items: start;
+  }
+
+  @media (min-width: 880px) {
+    .detail-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+
+  .career-col {
+    display: grid;
+    gap: clamp(32px, 4vw, 44px);
+  }
+
+  .sub-label {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* Timeline limpia para Experiencia y Educación */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .tl-item {
+    position: relative;
+    padding: 2px 0 24px 22px;
+  }
+
+  .tl-item:last-child {
+    padding-bottom: 2px;
+  }
+
+  .tl-item::before {
+    position: absolute;
+    left: -3.5px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    content: '';
+  }
+
+  .tl-active::before {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .tl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0 0 5px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .tl-item h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+
+  .tl-summary {
+    margin: 0;
+    color: #c2c2bc;
+    font-size: 0.94rem;
+    font-weight: 400;
+    line-height: 1.66;
+  }
+
+  .tl-school {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  /* Columna abierta de Certificaciones (sin cuadro gris) */
+  .certs-col {
+    min-width: 0;
+  }
+
+  .certs-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .certs-head .sub-label {
+    margin: 0;
+  }
+
+  .credly-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1px;
+  }
+
+  .credly-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .certs-group-next {
+    margin-top: 28px;
+  }
+
+  .group-tag {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .cred-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cred-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 16px;
+    padding-block: 13px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cred-main {
+    min-width: 0;
+  }
+
+  .cred-item h4 {
+    margin: 0 0 2px;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--accent);
+  }
+
+  .cred-issuer {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .cred-meta-plain {
+    padding-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .cred-badge-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .badge-dot {
+    font-size: 0.42rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 520px) {
+    .cred-item {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cred-badge-active {
+      justify-self: start;
+      margin-top: 4px;
+    }
+  }
+</style>
