@@ -79,7 +79,8 @@ const t = useTranslations(lang);
     color: var(--text-secondary);
     font-size: 1rem;
     font-weight: 400;
-    line-height: 1.75;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .contact-email {
@@ -88,6 +89,7 @@ const t = useTranslations(lang);
     gap: 10px;
     margin-bottom: 22px;
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: clamp(1.5rem, 3.2vw, 2.25rem);
     font-weight: 400;
     letter-spacing: -0.02em;
@@ -135,7 +137,7 @@ const t = useTranslations(lang);
     gap: 6px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
     text-decoration: none;

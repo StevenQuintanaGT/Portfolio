@@ -127,7 +127,7 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
     margin: 0 0 12px;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
   }
@@ -135,10 +135,12 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
   h1 {
     margin: 0 0 12px;
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: clamp(2.4rem, 5.2vw, 3.8rem);
     font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
     color: var(--text-primary);
   }
 
@@ -148,7 +150,8 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
     color: var(--text-secondary);
     font-size: 1rem;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .rss-link {
@@ -160,7 +163,7 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
     border-radius: 2px;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
     text-decoration: none;
@@ -220,7 +223,8 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
   .post-date {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.07em;
     color: var(--text-secondary);
     padding-top: 5px;
   }
@@ -228,10 +232,12 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
   .post-body h2 {
     margin: 0 0 6px;
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: clamp(1.28rem, 2.2vw, 1.55rem);
     font-weight: 400;
     letter-spacing: -0.02em;
-    line-height: 1.24;
+    line-height: 1.2;
+    text-wrap: balance;
     color: var(--text-primary);
     transition: color 0.18s ease;
   }
@@ -242,7 +248,8 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
     color: var(--text-secondary);
     font-size: 0.95rem;
     font-weight: 400;
-    line-height: 1.64;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .post-meta {
@@ -253,7 +260,8 @@ const description = tagName ? `${t('blog.tagTitle')} ${tagName}. ${t('blog.descr
     padding-top: 5px;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--text-secondary);
   }

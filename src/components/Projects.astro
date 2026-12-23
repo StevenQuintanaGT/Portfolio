@@ -507,7 +507,8 @@ const items = projects.map(({ id, data }, i) => {
     z-index: 3;
     font-family: var(--font-mono);
     font-size: 0.64rem;
-    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
     color: var(--text-secondary);
   }
 
@@ -827,7 +828,7 @@ const items = projects.map(({ id, data }, i) => {
     margin: 0;
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
   }
@@ -835,10 +836,12 @@ const items = projects.map(({ id, data }, i) => {
   .card-title {
     margin: 0;
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: 1.24rem;
     font-weight: 400;
     letter-spacing: -0.02em;
-    line-height: 1.24;
+    line-height: 1.22;
+    text-wrap: balance;
     color: var(--accent);
   }
 
@@ -847,7 +850,8 @@ const items = projects.map(({ id, data }, i) => {
     color: var(--text-secondary);
     font-size: 0.9rem;
     font-weight: 400;
-    line-height: 1.62;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .card-foot {
@@ -863,7 +867,7 @@ const items = projects.map(({ id, data }, i) => {
   .card-tags {
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--text-muted);
   }
@@ -881,7 +885,7 @@ const items = projects.map(({ id, data }, i) => {
     gap: 4px;
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--text-secondary);
     text-decoration: none;
@@ -961,7 +965,7 @@ const items = projects.map(({ id, data }, i) => {
     gap: 4px;
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
   }
 

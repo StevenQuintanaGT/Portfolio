@@ -22,8 +22,7 @@ const links = [
   { href: `${home}#contact`, label: t('nav.contact') },
 ];
 
-const enUrl = lang === 'en' ? Astro.url.pathname : switchUrl;
-const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
+const otherLabel = otherLang.toUpperCase();
 ---
 
 <header class="site-header">
@@ -41,19 +40,21 @@ const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
       </ul>
 
       <div class="nav-utils">
-        <div class="lang-switch" aria-label={t('nav.langLabel')}>
-          {lang === 'es' ? (
-            <span class="lang-active" aria-current="true">ES</span>
-          ) : (
-            <a href={esUrl} hreflang="es" lang="es" title="Ver en español">ES</a>
-          )}
-          <span class="lang-sep" aria-hidden="true">/</span>
-          {lang === 'en' ? (
-            <span class="lang-active" aria-current="true">EN</span>
-          ) : (
-            <a href={enUrl} hreflang="en" lang="en" title="View in English">EN</a>
-          )}
-        </div>
+        <a
+          class="lang-btn"
+          href={switchUrl}
+          hreflang={otherLang}
+          lang={otherLang}
+          aria-label={t('nav.switch')}
+          title={t('nav.switch')}
+        >
+          <svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.35" />
+            <ellipse cx="10" cy="10" rx="3.4" ry="7.5" stroke="currentColor" stroke-width="1.2" />
+            <line x1="2.8" y1="10" x2="17.2" y2="10" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          <span>{otherLabel}</span>
+        </a>
 
         <button
           type="button"
@@ -192,6 +193,7 @@ const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
 
   .brand {
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: 1.15rem;
     font-weight: 400;
     letter-spacing: -0.02em;
@@ -226,7 +228,7 @@ const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 400;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
     text-decoration: none;
@@ -249,36 +251,33 @@ const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
   .nav-utils {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
   }
 
-  .lang-switch {
+  .lang-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding-inline-start: clamp(10px, 1.8vw, 18px);
-    border-left: 1px solid var(--border-subtle);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .lang-switch a {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    background: transparent;
     color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
     text-decoration: none;
+    line-height: 1;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
   }
 
-  .lang-switch a:hover {
+  .lang-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-surface-hover);
     color: var(--accent);
-  }
-
-  .lang-active {
-    color: var(--accent);
-  }
-
-  .lang-sep {
-    color: var(--text-muted);
   }
 
   /* Switch discreto de tema (claro <-> oscuro) */
@@ -322,14 +321,14 @@ const esUrl = lang === 'es' ? Astro.url.pathname : switchUrl;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 34px;
+    min-height: 32px;
     padding: 4px 10px;
     border: 1px solid var(--border-subtle);
     border-radius: 2px;
     color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     list-style: none;
     cursor: pointer;

@@ -166,7 +166,7 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     margin-bottom: 6px;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
     text-decoration: none;
@@ -179,12 +179,13 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   h1 {
     margin: 0;
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: clamp(2.1rem, 4.6vw, 3.35rem);
     font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     color: var(--text-primary);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   .dek {
@@ -192,6 +193,8 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     max-width: none;
     color: var(--text-secondary);
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
     font-style: italic;
     font-size: clamp(1.1rem, 1.8vw, 1.3rem);
     line-height: 1.55;
@@ -218,7 +221,7 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     color: var(--text-secondary);
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     list-style: none;
     cursor: pointer;
@@ -264,7 +267,7 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
     border-inline-start: 1px solid transparent;
     color: var(--text-secondary);
     font-size: 0.84rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.45;
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -411,16 +414,18 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   .pager-label {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-secondary);
   }
 
   .pager-link strong {
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
     font-size: 1.05rem;
     font-weight: 400;
     line-height: 1.32;
+    text-wrap: balance;
     color: var(--text-primary);
   }
 
