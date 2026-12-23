@@ -1,4 +1,4 @@
-// Generates 1200×630 Open Graph cards ("Atlas Técnico" — #000000, Newsreader, JetBrains Mono, black hole)
+// Generates 1200×630 Open Graph cards ("Atlas Técnico" — Papel Cálido #F8F7F4, Newsreader, JetBrains Mono, SQ ligature)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import satori from 'satori';
@@ -13,12 +13,12 @@ const INNER_W = OG_WIDTH - PAD_X * 2;
 const INNER_H = OG_HEIGHT - PAD_Y * 2;
 
 const c = {
-  bg: '#000000',
-  textPrimary: '#EAEAE6',
-  textSecondary: '#888885',
-  textMuted: '#585855',
-  border: 'rgba(255, 255, 255, 0.18)',
-  accent: '#FFFFFF',
+  bg: '#F8F7F4',
+  textPrimary: '#141416',
+  textSecondary: '#525250',
+  textMuted: '#767570',
+  border: 'rgba(17, 17, 19, 0.16)',
+  accent: '#09090B',
 };
 
 export interface OgCard {
@@ -51,7 +51,7 @@ function loadAssets() {
       fontFile('jetbrains-mono', 'jetbrains-mono-latin-ext-400-normal.woff'),
       fontFile('inter', 'inter-latin-400-normal.woff'),
       fontFile('inter', 'inter-latin-ext-400-normal.woff'),
-      sharp(path.join(root, 'public', 'brand', 'symbol.png')).resize(320, 320).png().toBuffer(),
+      sharp(path.join(root, 'public', 'brand', 'symbol-light.png')).resize(320, 320).png().toBuffer(),
     ]);
 
     return {

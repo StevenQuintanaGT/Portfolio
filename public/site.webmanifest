@@ -4,8 +4,8 @@
   "description": "Portafolio e identidad visual de Steven Quintana — Cybersecurity · Cloud",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#F8F7F4",
+  "theme_color": "#F8F7F4",
   "icons": [
     {
       "src": "/favicon.svg",
