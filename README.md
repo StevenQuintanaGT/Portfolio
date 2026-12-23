@@ -68,20 +68,18 @@ Cada proyecto tiene un archivo por idioma, con el mismo nombre en `en/` y en `es
 
 ```md
 ---
-title: Hypr-Dotfiles
-category: Configuración de escritorio # opcional: tipo de proyecto
+title: Arch Linux Environment (Dotfiles)
+category: Sistemas · Automatización   # opcional: categoría técnica
+summary: Resumen editorial breve de una o dos líneas para la portada.
 problem: Qué problema resuelve.
 result: Qué se logró.
-tools: [Arch Linux, Hyprland, Bash, Git]
-order: 3                     # posición en la lista
-repo: https://github.com/…   # opcional: botón "Código fuente"
-demo: https://…              # opcional: botón "Ver sitio"
-article: slug-del-articulo   # opcional: botón "Leer artículo" del blog
-cover: /projects/imagen.webp # opcional: imagen decorativa en public/projects/
-highlights:                 # opcional: características que se pueden desplegar
-  - title: Instalación
-    detail: La configuración se puede restaurar en una instalación nueva.
-draft: true                  # opcional: lo oculta hasta que esté listo
+tools: [Arch Linux, Bash, Git]
+shortTags: [LINUX, BASH]              # opcional: etiquetas cortas en la lista
+order: 4                              # posición en la lista
+repo: https://github.com/…            # opcional: enlace al repositorio
+demo: https://…                       # opcional: enlace al sitio en vivo
+article: slug-del-articulo            # opcional: enlace a una nota técnica del blog
+draft: true                           # opcional: lo oculta hasta que esté listo
 ---
 ```
 
@@ -133,17 +131,17 @@ Los *callouts* de Obsidian (`> [!note]`, `> [!tip]`, `> [!important]`, `> [!warn
 ```
 public/                 favicons, manifest y brand/ (logos y símbolo)
 src/
-├── components/         secciones de la página principal (Hero, Projects, Nav…)
-│   └── blog/           lista, tarjetas y página de artículo
+├── components/         secciones de la portada (Nav, Hero, BlackHoleAtlas, Projects, Background, Contact, Footer…)
+│   └── blog/           índice, metadatos, etiquetas y vista de artículo
 ├── content/
 │   ├── blog/           artículos en Markdown
 │   └── projects/       proyectos en Markdown (en/ y es/)
 ├── i18n/ui.ts          todos los textos en inglés y español
-├── layouts/Base.astro  <head>, SEO y Open Graph
-├── lib/                consultas del blog y proyectos, imágenes Open Graph
-├── pages/              rutas: /, /es/, /blog, /es/blog, /rss.xml, /og/*.png
-├── scripts/            animaciones y terminal interactiva
-└── styles/             estilos globales y de lectura
+├── layouts/Base.astro  <head>, fuentes @fontsource, SEO y Open Graph
+├── lib/                consultas del blog y proyectos, wikilinks, callouts e imágenes Open Graph
+├── pages/              rutas: /, /es/, /blog, /es/blog, /rss.xml, /og/*.png, /404
+├── scripts/            campo estelar con cometas, animaciones de scroll y Mermaid monocromático
+└── styles/             estilos globales (global.css) y de lectura (prose.css)
 ```
 
 ## Publicación

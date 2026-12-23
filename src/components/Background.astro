@@ -91,13 +91,29 @@ const stackGroups = [
         <div class="certs-group">
           <p class="group-tag">{t('certs.completed')}</p>
           <ul class="cred-list">
-            {completed.map(({ name, issuer, meta }) => (
-              <li class="cred-item">
-                <div class="cred-main">
-                  <h4>{name}</h4>
-                  <p class="cred-issuer">{issuer}</p>
-                </div>
-                <span class="cred-meta-plain">{meta}</span>
+            {completed.map(({ name, issuer, meta, badge, url }) => (
+              <li class="cred-item cred-item-earned">
+                <a class="cred-link" href={url} target="_blank" rel="noopener noreferrer">
+                  <span class="cred-emblem-wrap">
+                    <img
+                      class="cred-emblem"
+                      src={badge}
+                      alt=""
+                      width="46"
+                      height="46"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <div class="cred-main">
+                    <h4>{name}</h4>
+                    <p class="cred-issuer">{issuer}</p>
+                  </div>
+                  <span class="cred-meta-plain">
+                    <span>{meta}</span>
+                    <span class="cred-arrow" aria-hidden="true">↗</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
@@ -360,6 +376,51 @@ const stackGroups = [
     border-bottom: 1px solid var(--border-subtle);
   }
 
+  .cred-item-earned {
+    display: block;
+    padding-block: 0;
+  }
+
+  .cred-link {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 15px;
+    padding: 13px 8px 13px 0;
+    margin-right: -8px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s var(--ease-out);
+  }
+
+  .cred-link:hover,
+  .cred-link:focus-visible {
+    background: var(--bg-surface-hover);
+  }
+
+  .cred-emblem-wrap {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  }
+
+  .cred-emblem {
+    display: block;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    filter: saturate(0.86) brightness(0.95);
+    transition: transform 0.25s var(--ease-out), filter 0.25s var(--ease-out);
+  }
+
+  .cred-link:hover .cred-emblem,
+  .cred-link:focus-visible .cred-emblem {
+    transform: scale(1.05);
+    filter: saturate(1) brightness(1.02);
+  }
+
   .cred-main {
     min-width: 0;
   }
@@ -382,13 +443,27 @@ const stackGroups = [
   }
 
   .cred-meta-plain {
-    padding-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
     font-family: var(--font-mono);
     font-size: 0.66rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-secondary);
     white-space: nowrap;
+  }
+
+  .cred-arrow {
+    color: var(--text-muted);
+    transition: transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  }
+
+  .cred-link:hover .cred-arrow,
+  .cred-link:focus-visible .cred-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
   }
 
   .cred-badge-active {
@@ -412,9 +487,34 @@ const stackGroups = [
     color: var(--accent);
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     .cred-item {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cred-link {
+      grid-template-columns: 42px minmax(0, 1fr);
+      align-items: start;
+      gap: 4px 13px;
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    .cred-emblem-wrap {
+      grid-row: span 2;
+      width: 42px;
+      height: 42px;
+      margin-top: 2px;
+    }
+
+    .cred-emblem {
+      width: 42px;
+      height: 42px;
+    }
+
+    .cred-meta-plain {
+      grid-column: 2;
+      padding-top: 2px;
     }
 
     .cred-badge-active {

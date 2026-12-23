@@ -1,54 +1,52 @@
 # Paleta — msquintana.com
 
-Paleta **Noche abisal, violeta enlace y cian señal** de la identidad **Enlace compacto v2**. Los valores viven en `src/styles/global.css`.
+Paleta monocromática **Atlas Técnico (Modo Espacio)** y **Obsidiana y Luz Estelar** de la identidad **Ligadura Editorial SQ**. Los valores del sitio viven en [`src/styles/global.css`](src/styles/global.css).
 
-## Fondos y superficies
+## Fondos y superficies (Modo Espacio)
 
-| Rol | Variable | Token de marca | Color | Uso |
+| Rol | Variable (sitio) | Token de marca | Color | Uso |
 | --- | --- | --- | --- | --- |
-| Fondo | `--bg` | `--mq-bg` | `#070B14` | Fondo de página (Noche abisal) |
-| Superficie | `--surface` | `--mq-surface` | `#0F172A` | Controles y superficies base (Pizarra oscura) |
-| Tarjetas | `--panel-fill` | — | `#131d33 → #0b1120` (155°) | Profundidad en paneles |
-| Superficie hundida | `--surface-deep` | — | `#0B1120` | Terminal, contacto y bloques de código |
-| Superficie elevada | `--surface-raised` | `--mq-surface-2` | `#172238` | Controles y elementos activos (Acero noche) |
-| Línea | `--line` | — | `rgb(148 163 184 / 0.16)` | Bordes sutiles y divisores |
-| Línea fuerte | `--line-strong` | `--mq-border` | `#24324B` | Bordes técnicos de botones, paneles y terminal |
+| Fondo principal | `--bg-primary` | `--mq-bg` | `#000000` | Fondo negro puro de página y lienzo estelar |
+| Superficie | `--bg-surface` | `--mq-surface` | `#0C0C0D` (`#0A0A0C`) | Bloques de código, metadatos técnicos y paneles mínimos |
+| Superficie hover | `--bg-surface-hover` | — | `rgba(255, 255, 255, 0.04)` | Realce sutil al pasar el cursor en filas y botones |
+| Superficie secundaria | — | `--mq-surface-2` | `#141418` | Elevación sutil en recursos de marca y badges |
+| Borde sutil | `--border-subtle` | — | `rgba(255, 255, 255, 0.14)` | Líneas `1px` editoriales, separadores `+ ─── +` y divisores |
+| Borde fuerte | `--border-strong` | `--mq-border` | `rgba(255, 255, 255, 0.30)` (`#26262C`) | Bordes de énfasis, botones activos y foco |
 
-## Texto
+## Texto y acento
 
-| Rol | Variable | Token de marca | Color | Uso |
+| Rol | Variable (sitio) | Token de marca | Color | Uso |
 | --- | --- | --- | --- | --- |
-| Texto | `--ink` | — | `#CBD5E1` | Párrafos |
-| Texto fuerte | `--ink-strong` | `--mq-text` | `#F8FAFC` | Títulos y texto destacado (Blanco frío) |
-| Texto secundario | `--ink-muted` | `--mq-text-muted` | `#94A3B8` | Fechas y metadatos (Gris pizarra) |
+| Texto principal | `--text-primary` | `--mq-text` | `#EAEAE6` (`#F4F4F5`) | Blanco hueso cálido para títulos y párrafos (evita fatiga visual) |
+| Texto secundario | `--text-secondary` | `--mq-text-muted` | `#A6A6A2` (`#8E8E98`) | Gris lunar de alto contraste (~8.5:1) para descripciones y subtítulos |
+| Texto atenuado | `--text-muted` | `--mq-text-subtle` | `#6E6E6A` (`#52525B`) | Índices (`01`–`04`), metadatos decorativos y cruces `+` |
+| Acento único | `--accent` | `--mq-text-strong` | `#FFFFFF` | Blanco puro exclusivo para estados activos, hover y foco |
 
-## Acentos
+> **Regla cromática:** cero neones, cero degradados de color saturado y cero estética de terminal con colores fluorescentes. La jerarquía se construye únicamente con tipografía, contraste luminoso y líneas `1px`.
 
-| Rol | Variable | Token de marca | Color | Uso |
-| --- | --- | --- | --- | --- |
-| Violeta enlace | `--accent` | `--mq-violet` | `#A78BFA` (`#C4B5FD` / `#7C3AED`) | Marca, enlaces y acento principal |
-| Cian señal | `--accent-2` | `--mq-cyan` | `#22D3EE` (`#67E8F9` / `#0284C7`) | Datos técnicos, especialidad y foco |
-| Degradado | `--grad` | — | `#A78BFA → #22D3EE` (90°) | Botón principal, títulos de sección e indicador de lectura |
-| Terminal / éxito | `--green` | `--mq-success` | `#34D399` | `$`, `[+]`, cursor, estado "disponible" |
-| Advertencia | `--yellow` | `--mq-warning` | `#FBBF24` | Estado "en curso" y callouts de advertencia |
-| Peligro | `--red` | `--mq-danger` | `#FB7185` | Errores y callouts críticos |
+## Semánticos sobrios (solo estados de UI / callouts)
+
+| Rol | Token de marca | Color | Uso |
+| --- | --- | --- | --- |
+| Éxito | `--mq-success` | `#4ADE80` | Confirmaciones puntuales o callouts de éxito |
+| Advertencia | `--mq-warning` | `#EAB308` | Callouts de advertencia técnica en artículos |
+| Peligro | `--mq-danger` | `#F87171` | Errores críticos o alertas en documentación |
 
 ## Tipografía
 
-| Uso | Stack web |
-| --- | --- |
-| Títulos / Display | `'Space Grotesk', 'Bahnschrift', system-ui, -apple-system, sans-serif` |
-| Texto UI | `'Inter', 'Segoe UI Variable Text', system-ui, -apple-system, sans-serif` |
-| Terminal, firma y código | `'JetBrains Mono', 'FiraCode Nerd Font', 'Cascadia Mono', ui-monospace, monospace` |
+| Uso | Variable | Stack web |
+| --- | --- | --- |
+| Títulos / Display editorial | `--font-serif` | `'Newsreader', Georgia, serif` |
+| Texto de lectura y UI | `--font-sans` | `'Inter', system-ui, -apple-system, sans-serif` |
+| Índices, etiquetas, fechas y código | `--font-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace` |
 
-## Sobre fondo claro (CV, documentos)
+## Sobre fondo claro (CV, documentos y PDF)
 
-| Rol | Color |
-| --- | --- |
-| Fondo claro | `#F8FAFC` |
-| Superficie clara | `#FFFFFF` |
-| Borde claro | `#E2E8F0` |
-| Texto tinta | `#0B1120` |
-| Texto secundario | `#475569` |
-| Violeta enlace (claro) | `#6D28D9` |
-| Cian señal (claro) | `#0E7490` |
+| Rol | Token de marca | Color |
+| --- | --- | --- |
+| Fondo claro | `--mq-light-bg` | `#FAFAFA` |
+| Superficie clara | `--mq-light-surface` | `#FFFFFF` |
+| Borde claro | `--mq-light-border` | `#E4E4E7` |
+| Texto tinta | `--mq-light-ink` | `#09090B` |
+| Texto secundario | `--mq-light-muted` | `#52525B` |
+| Texto atenuado | `--mq-light-subtle` | `#A1A1AA` |
