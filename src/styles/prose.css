@@ -234,7 +234,8 @@
 
 .prose pre {
   padding: clamp(14px, 2vw, 20px);
-  background-color: var(--bg-surface) !important;
+  background-color: var(--bg-code) !important;
+  color: #EAEAE6;
   font: 0.84rem/1.72 var(--font-mono);
   white-space: pre;
   overflow-wrap: normal;
@@ -250,7 +251,7 @@
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
-  background: var(--bg-surface);
+  background: var(--bg-code);
 }
 
 .prose .code-sample-bar {
@@ -260,9 +261,9 @@
   gap: 8px 14px;
   min-height: 40px;
   padding: 6px 10px 6px 16px;
-  border-bottom: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #A6A6A2;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -273,10 +274,10 @@
   min-height: 28px;
   margin-inline-start: auto;
   padding: 3px 10px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 2px;
   background: transparent;
-  color: var(--text-secondary);
+  color: #EAEAE6;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
@@ -286,19 +287,19 @@
 }
 
 .prose .code-sample-bar button:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-surface-hover);
-  color: var(--accent);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
 }
 
 .prose .code-sample-bar [data-copy-state='copied'] {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 .prose .code-sample-bar [data-copy-state='failed'] {
-  border-color: var(--border-strong);
-  color: var(--text-secondary);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #A6A6A2;
 }
 
 .prose .code-sample pre {
@@ -354,7 +355,7 @@
 }
 
 .prose th {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--tint-weak);
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -364,7 +365,7 @@
 }
 
 .prose tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--tint-weak);
 }
 
 .prose img {

@@ -105,7 +105,7 @@ const posts = (await getPosts()).slice(0, 5);
   }
 
   .writing-row:hover {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 68%, transparent 100%);
+    background: linear-gradient(90deg, var(--tint-med) 0%, var(--tint-weak) 68%, transparent 100%);
   }
 
   .writing-row:hover::before {
@@ -144,7 +144,7 @@ const posts = (await getPosts()).slice(0, 5);
     padding: 2px 8px;
     border: 1px solid var(--border-subtle);
     border-radius: 2px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--tint-weak);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     color: var(--text-secondary);

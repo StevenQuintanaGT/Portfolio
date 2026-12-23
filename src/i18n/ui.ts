@@ -25,6 +25,8 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.langLabel': 'Language selector',
     'nav.switch': 'Ver en español',
+    'nav.themeDark': 'Switch to dark mode',
+    'nav.themeLight': 'Switch to light mode',
 
     'hero.availability': 'Available · Cybersecurity & Cloud',
     'hero.role': 'CYBERSECURITY · CLOUD',
@@ -151,6 +153,8 @@ export const ui = {
     'nav.menu': 'Menú',
     'nav.langLabel': 'Selector de idioma',
     'nav.switch': 'View in English',
+    'nav.themeDark': 'Cambiar a modo oscuro',
+    'nav.themeLight': 'Cambiar a modo claro',
 
     'hero.availability': 'Disponible · Ciberseguridad y Nube',
     'hero.role': 'CIBERSEGURIDAD · NUBE',

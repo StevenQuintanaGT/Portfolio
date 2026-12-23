@@ -19,34 +19,34 @@ const { alt } = Astro.props;
     >
       <defs>
         <radialGradient id="bh-aura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
-          <stop offset="42%" stop-color="#EAEAE6" stop-opacity="0.09" />
-          <stop offset="72%" stop-color="#EAEAE6" stop-opacity="0.025" />
-          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          <stop offset="0%" stop-color="var(--bh-aura-core)" stop-opacity="0.16" />
+          <stop offset="42%" stop-color="var(--bh-aura-mid)" stop-opacity="0.09" />
+          <stop offset="72%" stop-color="var(--bh-aura-mid)" stop-opacity="0.025" />
+          <stop offset="100%" stop-color="var(--bh-aura-end)" stop-opacity="0" />
         </radialGradient>
 
         <linearGradient id="bh-disk-back" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#EAEAE6" stop-opacity="0.05" />
-          <stop offset="22%" stop-color="#EAEAE6" stop-opacity="0.42" />
-          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.52" />
-          <stop offset="78%" stop-color="#EAEAE6" stop-opacity="0.48" />
-          <stop offset="100%" stop-color="#EAEAE6" stop-opacity="0.06" />
+          <stop offset="0%" stop-color="var(--bh-ink-soft)" stop-opacity="0.06" />
+          <stop offset="22%" stop-color="var(--bh-ink-soft)" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="var(--bh-ink-strong)" stop-opacity="0.58" />
+          <stop offset="78%" stop-color="var(--bh-ink-soft)" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="var(--bh-ink-soft)" stop-opacity="0.06" />
         </linearGradient>
 
         <linearGradient id="bh-disk-front" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#EAEAE6" stop-opacity="0.04" />
-          <stop offset="16%" stop-color="#EAEAE6" stop-opacity="0.65" />
-          <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.95" />
-          <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.88" />
-          <stop offset="100%" stop-color="#EAEAE6" stop-opacity="0.05" />
+          <stop offset="0%" stop-color="var(--bh-ink-soft)" stop-opacity="0.05" />
+          <stop offset="16%" stop-color="var(--bh-ink-soft)" stop-opacity="0.68" />
+          <stop offset="48%" stop-color="var(--bh-ink-strong)" stop-opacity="0.95" />
+          <stop offset="82%" stop-color="var(--bh-ink-strong)" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="var(--bh-ink-soft)" stop-opacity="0.06" />
         </linearGradient>
 
         <linearGradient id="bh-pulse-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08" />
-          <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.85" />
-          <stop offset="55%" stop-color="#FFFFFF" stop-opacity="1" />
-          <stop offset="85%" stop-color="#EAEAE6" stop-opacity="0.7" />
-          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
+          <stop offset="0%" stop-color="var(--bh-pulse)" stop-opacity="0.08" />
+          <stop offset="25%" stop-color="var(--bh-pulse)" stop-opacity="0.85" />
+          <stop offset="55%" stop-color="var(--bh-pulse)" stop-opacity="1" />
+          <stop offset="85%" stop-color="var(--bh-ink-soft)" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="var(--bh-pulse)" stop-opacity="0.08" />
         </linearGradient>
 
         <filter id="bh-glow-ring" x="-40%" y="-40%" width="180%" height="180%">
@@ -78,7 +78,7 @@ const { alt } = Astro.props;
       <circle cx="220" cy="220" r="158" fill="url(#bh-aura)" class="bh-aura-pulse" />
 
       <!-- 2. Static subtle astronomical crosshair axes -->
-      <g class="bh-axes" stroke="#888885" stroke-width="0.9" stroke-dasharray="1 7.5" stroke-linecap="round" opacity="0.22">
+      <g class="bh-axes" stroke="var(--bh-muted)" stroke-width="0.9" stroke-dasharray="1 7.5" stroke-linecap="round" opacity="0.26">
         <line x1="220" y1="42" x2="220" y2="398" />
         <line x1="42" y1="220" x2="398" y2="220" />
       </g>
@@ -89,21 +89,21 @@ const { alt } = Astro.props;
           cx="220"
           cy="220"
           r="196"
-          stroke="#888885"
+          stroke="var(--bh-muted)"
           stroke-width="1"
           stroke-dasharray="1.2 6.8"
           stroke-linecap="round"
-          opacity="0.34"
+          opacity="0.4"
         />
         <path
           d="M 60 176 A 166 166 0 0 1 182 58"
-          stroke="#888885"
+          stroke="var(--bh-muted)"
           stroke-width="1"
           stroke-dasharray="1.2 5.4"
           stroke-linecap="round"
-          opacity="0.38"
+          opacity="0.44"
         />
-        <g stroke="#888885" stroke-width="1.15" stroke-linecap="round" opacity="0.52">
+        <g stroke="var(--bh-muted)" stroke-width="1.15" stroke-linecap="round" opacity="0.58">
           <line x1="86" y1="86" x2="77" y2="77" />
           <line x1="354" y1="354" x2="363" y2="363" />
           <line x1="100" y1="340" x2="92" y2="348" />
@@ -118,11 +118,11 @@ const { alt } = Astro.props;
           cy="220"
           rx="96"
           ry="172"
-          stroke="#EAEAE6"
+          stroke="var(--bh-ink-soft)"
           stroke-width="0.95"
           stroke-dasharray="1.3 3.4"
           stroke-linecap="round"
-          opacity="0.34"
+          opacity="0.38"
         />
         <ellipse
           class="bh-polar-pulse"
@@ -131,11 +131,11 @@ const { alt } = Astro.props;
           rx="96"
           ry="172"
           pathLength="100"
-          stroke="#FFFFFF"
+          stroke="var(--bh-ink-strong)"
           stroke-width="1.35"
           stroke-dasharray="5 95"
           stroke-linecap="round"
-          opacity="0.55"
+          opacity="0.6"
         />
       </g>
 
@@ -144,12 +144,13 @@ const { alt } = Astro.props;
         <path
           class="bh-dash-back"
           d="M 32 220 A 188 43 0 0 1 408 220"
-          stroke="#888885"
+          stroke="var(--bh-muted)"
           stroke-width="1"
           stroke-dasharray="2.4 5.2"
-          opacity="0.32"
+          opacity="0.38"
         />
         <path
+          class="bh-glow-only"
           d="M 52 220 A 168 35 0 0 1 388 220"
           stroke="url(#bh-disk-back)"
           stroke-width="5.5"
@@ -162,14 +163,14 @@ const { alt } = Astro.props;
           stroke="url(#bh-disk-back)"
           stroke-width="1.35"
           stroke-linecap="round"
-          opacity="0.72"
+          opacity="0.78"
         />
         <path
           d="M 70 220 A 150 28 0 0 1 370 220"
           stroke="url(#bh-disk-back)"
           stroke-width="0.95"
           stroke-linecap="round"
-          opacity="0.45"
+          opacity="0.48"
         />
         <path
           class="bh-stream bh-stream-back"
@@ -179,20 +180,19 @@ const { alt } = Astro.props;
           stroke-width="2"
           stroke-dasharray="24 76"
           stroke-linecap="round"
-          filter="url(#bh-glow-ribbon)"
           opacity="0.6"
         />
       </g>
 
       <!-- 6. EVENT HORIZON SHADOW + DOUBLE PHOTON RING -->
       <g class="bh-core">
-        <circle cx="220" cy="220" r="65" fill="#000000" />
+        <circle cx="220" cy="220" r="65" fill="var(--bh-core-fill)" />
         <circle
-          class="bh-photon-halo"
+          class="bh-photon-halo bh-glow-only"
           cx="220"
           cy="220"
           r="67"
-          stroke="#FFFFFF"
+          stroke="var(--bh-ink-strong)"
           stroke-width="4.2"
           opacity="0.45"
           filter="url(#bh-glow-ring)"
@@ -202,7 +202,7 @@ const { alt } = Astro.props;
           cx="220"
           cy="220"
           r="67"
-          stroke="#EAEAE6"
+          stroke="var(--bh-ink-soft)"
           stroke-width="1.4"
           opacity="0.92"
         />
@@ -212,22 +212,21 @@ const { alt } = Astro.props;
           cy="220"
           r="67"
           pathLength="100"
-          stroke="#FFFFFF"
+          stroke="var(--bh-ink-strong)"
           stroke-width="1.9"
           stroke-dasharray="22 78"
           stroke-linecap="round"
-          filter="url(#bh-glow-ribbon)"
           opacity="0.82"
         />
         <circle
           cx="220"
           cy="220"
           r="59"
-          stroke="#EAEAE6"
+          stroke="var(--bh-inner-ring)"
           stroke-width="1.15"
-          opacity="0.9"
+          opacity="0.92"
         />
-        <circle cx="220" cy="220" r="58.2" fill="#000000" />
+        <circle cx="220" cy="220" r="58.2" fill="var(--bh-core-fill)" />
       </g>
 
       <!-- 7. Accretion disk — FRONT HALF -->
@@ -235,12 +234,13 @@ const { alt } = Astro.props;
         <path
           class="bh-dash-front"
           d="M 408 220 A 188 43 0 0 1 32 220"
-          stroke="#888885"
+          stroke="var(--bh-muted)"
           stroke-width="1"
           stroke-dasharray="2.4 5.2"
-          opacity="0.42"
+          opacity="0.48"
         />
         <path
+          class="bh-glow-only"
           d="M 388 220 A 168 35 0 0 1 52 220"
           stroke="url(#bh-disk-front)"
           stroke-width="7.5"
@@ -248,12 +248,20 @@ const { alt } = Astro.props;
           filter="url(#bh-glow-ribbon)"
           opacity="0.42"
         />
+        <!-- Cinta de corte para separar la curva frontal sobre el núcleo oscuro -->
+        <path
+          d="M 388 220 A 168 35 0 0 1 52 220"
+          stroke="var(--bh-front-knockout)"
+          stroke-width="4.2"
+          stroke-linecap="round"
+          opacity="0.92"
+        />
         <path
           d="M 388 220 A 168 35 0 0 1 52 220"
           stroke="url(#bh-disk-front)"
-          stroke-width="1.8"
+          stroke-width="1.75"
           stroke-linecap="round"
-          opacity="0.95"
+          opacity="0.96"
         />
         <path
           d="M 370 220 A 150 28 0 0 1 70 220"
@@ -267,36 +275,33 @@ const { alt } = Astro.props;
           d="M 388 220 A 168 35 0 0 1 52 220"
           pathLength="100"
           stroke="url(#bh-pulse-grad)"
-          stroke-width="2.4"
+          stroke-width="2.2"
           stroke-dasharray="28 72"
           stroke-linecap="round"
-          filter="url(#bh-glow-ribbon)"
-          opacity="0.95"
+          opacity="0.92"
         />
         <path
           class="bh-stream bh-stream-inner"
           d="M 370 220 A 150 28 0 0 1 70 220"
           pathLength="100"
           stroke="url(#bh-pulse-grad)"
-          stroke-width="1.4"
+          stroke-width="1.3"
           stroke-dasharray="18 82"
           stroke-linecap="round"
-          opacity="0.85"
+          opacity="0.82"
         />
       </g>
 
       <!-- 8. Crisp 4-point celestial stars & pinpoint micro-dots -->
-      <g class="bh-stars" fill="#EAEAE6">
+      <g class="bh-stars" fill="var(--bh-ink-soft)">
         <path
           class="bh-star bh-star-1"
           d="M 96 91 L 97.6 96.4 L 103 98 L 97.6 99.6 L 96 105 L 94.4 99.6 L 89 98 L 94.4 96.4 Z"
-          filter="url(#bh-glow-star)"
         />
         <path
           class="bh-star bh-star-2"
           d="M 347 72 L 348.5 76.5 L 353 78 L 348.5 79.5 L 347 84 L 345.5 79.5 L 341 78 L 345.5 76.5 Z"
-          fill="#FFFFFF"
-          filter="url(#bh-glow-star)"
+          fill="var(--bh-ink-strong)"
         />
         <path
           class="bh-star bh-star-3"
@@ -315,7 +320,19 @@ const { alt } = Astro.props;
 </figure>
 
 <style>
+  /* Modo Monografía (claro): grabado astronómico en tinta negra sobre papel marfil */
   .bh-atlas {
+    --bh-aura-core: #141416;
+    --bh-aura-mid: #525250;
+    --bh-aura-end: #F8F7F4;
+    --bh-ink-strong: #0B0B0D;
+    --bh-ink-soft: #2E2E30;
+    --bh-muted: #6C6B67;
+    --bh-core-fill: #0B0B0D;
+    --bh-inner-ring: #F8F7F4;
+    --bh-front-knockout: #F8F7F4;
+    --bh-pulse: #09090B;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -324,6 +341,28 @@ const { alt } = Astro.props;
     max-width: 420px;
     margin-inline: auto;
     user-select: none;
+  }
+
+  .bh-glow-only {
+    display: none;
+  }
+
+  /* Modo Observatorio (oscuro): brillo estelar blanco sobre #000000 */
+  :global(:root[data-theme='dark']) .bh-atlas {
+    --bh-aura-core: #FFFFFF;
+    --bh-aura-mid: #EAEAE6;
+    --bh-aura-end: #000000;
+    --bh-ink-strong: #FFFFFF;
+    --bh-ink-soft: #EAEAE6;
+    --bh-muted: #888885;
+    --bh-core-fill: #000000;
+    --bh-inner-ring: #EAEAE6;
+    --bh-front-knockout: transparent;
+    --bh-pulse: #FFFFFF;
+  }
+
+  :global(:root[data-theme='dark']) .bh-glow-only {
+    display: inline;
   }
 
   .bh-stage {
@@ -466,7 +505,7 @@ const { alt } = Astro.props;
   @keyframes bh-aura {
     0%,
     100% {
-      opacity: 0.82;
+      opacity: 0.72;
     }
     50% {
       opacity: 1;

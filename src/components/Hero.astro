@@ -82,8 +82,7 @@ const t = useTranslations(lang);
     padding: 5px 12px;
     border: 1px solid var(--border-subtle);
     border-radius: 2px;
-    background: rgba(255, 255, 255, 0.025);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    background: var(--tint-weak);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     letter-spacing: 0.14em;
@@ -152,7 +151,7 @@ const t = useTranslations(lang);
   .copy-btn[data-copy-state='copied'] {
     border-color: var(--accent);
     background: var(--accent);
-    color: var(--bg-primary);
+    color: var(--accent-contrast);
   }
 
   .action-link {

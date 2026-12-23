@@ -32,28 +32,45 @@ function parseSafeSvg(svgMarkup: string): SVGSVGElement | null {
 
 async function renderDiagrams() {
   const { default: mermaid } = await import('mermaid');
+  const isDark = document.documentElement.dataset.theme === 'dark';
 
-  // Paleta Atlas Técnico — Modo Espacio
+  // Paleta Atlas Técnico — Monografía (claro) / Observatorio (oscuro)
   mermaid.initialize({
     startOnLoad: false,
     securityLevel: 'strict',
     theme: 'base',
     fontFamily: 'Inter, system-ui, sans-serif',
-    themeVariables: {
-      darkMode: true,
-      background: '#000000',
-      primaryColor: '#0C0C0D',
-      primaryBorderColor: '#888885',
-      primaryTextColor: '#EAEAE6',
-      secondaryColor: '#0C0C0D',
-      tertiaryColor: '#141416',
-      lineColor: '#888885',
-      textColor: '#EAEAE6',
-      edgeLabelBackground: '#000000',
-      clusterBkg: '#0C0C0D',
-      clusterBorder: '#585855',
-      fontSize: '14px',
-    },
+    themeVariables: isDark
+      ? {
+          darkMode: true,
+          background: '#000000',
+          primaryColor: '#0C0C0D',
+          primaryBorderColor: '#888885',
+          primaryTextColor: '#EAEAE6',
+          secondaryColor: '#0C0C0D',
+          tertiaryColor: '#141416',
+          lineColor: '#888885',
+          textColor: '#EAEAE6',
+          edgeLabelBackground: '#000000',
+          clusterBkg: '#0C0C0D',
+          clusterBorder: '#585855',
+          fontSize: '14px',
+        }
+      : {
+          darkMode: false,
+          background: '#F8F7F4',
+          primaryColor: '#FFFFFF',
+          primaryBorderColor: '#525250',
+          primaryTextColor: '#141416',
+          secondaryColor: '#F1EFEA',
+          tertiaryColor: '#FFFFFF',
+          lineColor: '#525250',
+          textColor: '#141416',
+          edgeLabelBackground: '#F8F7F4',
+          clusterBkg: '#F1EFEA',
+          clusterBorder: '#767570',
+          fontSize: '14px',
+        },
   });
 
   for (const [i, code] of blocks.entries()) {

@@ -1,11 +1,12 @@
-// Subtle monochrome deep-space starfield & occasional shooting comets
-// Strictly bone-white / pure-white on #000000. Respects prefers-reduced-motion.
+// Dual-theme monochrome starfield & occasional comets:
+// - Dark (Observatorio): luminous bone/white stars & comets on #000000
+// - Light (Monografía): delicate faint graphite celestial dots & trajectories on ivory paper
 
 interface Star {
   x: number;
   y: number;
   r: number;
-  depth: number; // 0 = far, 1 = mid, 2 = bright anchor
+  depth: number;
   baseAlpha: number;
   twinkleSpeed: number;
   twinklePhase: number;
@@ -38,8 +39,10 @@ function initStarfield(canvas: HTMLCanvasElement) {
   let rafId = 0;
   let lastTime = 0;
   let elapsed = 0;
-  let nextCometIn = 1.6; // First subtle comet appears shortly after load
+  let nextCometIn = 1.8;
   let scrollY = window.scrollY || 0;
+
+  const isDarkTheme = () => document.documentElement.dataset.theme === 'dark';
 
   const populateStars = () => {
     const area = width * height;
@@ -73,13 +76,12 @@ function initStarfield(canvas: HTMLCanvasElement) {
   const spawnComet = () => {
     if (isReadingPage || comets.length >= 2) return;
 
-    // Gentle diagonal trajectory across upper/mid sky
     const fromRight = Math.random() < 0.65;
     const startX = fromRight ? width * (0.45 + Math.random() * 0.6) : width * (-0.05 + Math.random() * 0.45);
     const startY = height * (-0.04 + Math.random() * 0.42);
     const angle = fromRight
-      ? Math.PI - (0.36 + Math.random() * 0.28) // down-left (~145-160 deg)
-      : 0.36 + Math.random() * 0.28; // down-right (~20-35 deg)
+      ? Math.PI - (0.36 + Math.random() * 0.28)
+      : 0.36 + Math.random() * 0.28;
     const speed = 260 + Math.random() * 210;
 
     comets.push({
@@ -105,9 +107,12 @@ function initStarfield(canvas: HTMLCanvasElement) {
     draw(0);
   };
 
-  const drawCrossStar = (x: number, y: number, r: number, alpha: number) => {
+  const drawCrossStar = (x: number, y: number, r: number, alpha: number, dark: boolean) => {
+    const rgbSoft = dark ? '234, 234, 230' : '20, 20, 22';
+    const rgbCore = dark ? '255, 255, 255' : '9, 9, 11';
     const arm = r * 2.9;
-    ctx.strokeStyle = `rgba(234, 234, 230, ${alpha * 0.72})`;
+
+    ctx.strokeStyle = `rgba(${rgbSoft}, ${alpha * 0.72})`;
     ctx.lineWidth = 0.75;
     ctx.beginPath();
     ctx.moveTo(x - arm, y);
@@ -116,7 +121,7 @@ function initStarfield(canvas: HTMLCanvasElement) {
     ctx.lineTo(x, y + arm);
     ctx.stroke();
 
-    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15)})`;
+    ctx.fillStyle = `rgba(${rgbCore}, ${Math.min(1, alpha * 1.15)})`;
     ctx.beginPath();
     ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
     ctx.fill();
@@ -126,7 +131,12 @@ function initStarfield(canvas: HTMLCanvasElement) {
     elapsed += dt;
     ctx.clearRect(0, 0, width, height);
 
-    // 1. Stars with subtle depth parallax & gentle twinkle
+    const dark = isDarkTheme();
+    const themeAlphaScale = dark ? 1 : 0.26;
+    const rgbSoft = dark ? '234, 234, 230' : '20, 20, 22';
+    const rgbCore = dark ? '255, 255, 255' : '9, 9, 11';
+
+    // 1. Stars / celestial ink dots
     const parallaxSpeeds = [0.035, 0.075, 0.125];
     for (const star of stars) {
       const shiftY = scrollY * parallaxSpeeds[star.depth];
@@ -136,12 +146,12 @@ function initStarfield(canvas: HTMLCanvasElement) {
       const twinkle = prefersReduced.matches
         ? 1
         : 0.68 + 0.32 * Math.sin(elapsed * star.twinkleSpeed + star.twinklePhase);
-      const alpha = star.baseAlpha * twinkle;
+      const alpha = star.baseAlpha * twinkle * themeAlphaScale;
 
       if (star.isCross) {
-        drawCrossStar(star.x, y, star.r, alpha);
+        drawCrossStar(star.x, y, star.r, alpha, dark);
       } else {
-        ctx.fillStyle = `rgba(234, 234, 230, ${alpha})`;
+        ctx.fillStyle = `rgba(${rgbSoft}, ${alpha})`;
         ctx.beginPath();
         ctx.arc(star.x, y, star.r, 0, Math.PI * 2);
         ctx.fill();
@@ -150,7 +160,7 @@ function initStarfield(canvas: HTMLCanvasElement) {
 
     if (prefersReduced.matches) return;
 
-    // 2. Occasional shooting comets
+    // 2. Occasional shooting comets / subtle trajectories
     nextCometIn -= dt;
     if (nextCometIn <= 0) {
       spawnComet();
@@ -169,9 +179,8 @@ function initStarfield(canvas: HTMLCanvasElement) {
         continue;
       }
 
-      // Smooth fade-in and fade-out envelope
       const envelope = Math.sin(progress * Math.PI);
-      const alpha = envelope * c.brightness;
+      const alpha = envelope * c.brightness * (dark ? 1 : 0.24);
       const speed = Math.hypot(c.vx, c.vy);
       const nx = c.vx / speed;
       const ny = c.vy / speed;
@@ -179,31 +188,31 @@ function initStarfield(canvas: HTMLCanvasElement) {
       const tailX = c.x - nx * tailLen;
       const tailY = c.y - ny * tailLen;
 
-      // Tail gradient
       const grad = ctx.createLinearGradient(c.x, c.y, tailX, tailY);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-      grad.addColorStop(0.28, `rgba(234, 234, 230, ${alpha * 0.48})`);
-      grad.addColorStop(1, 'rgba(234, 234, 230, 0)');
+      grad.addColorStop(0, `rgba(${rgbCore}, ${alpha})`);
+      grad.addColorStop(0.28, `rgba(${rgbSoft}, ${alpha * 0.48})`);
+      grad.addColorStop(1, `rgba(${rgbSoft}, 0)`);
 
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = dark ? 1.25 : 1;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(c.x, c.y);
       ctx.lineTo(tailX, tailY);
       ctx.stroke();
 
-      // Subtle coma glow + crisp nucleus
-      const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 6);
-      glow.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.9})`);
-      glow.addColorStop(0.45, `rgba(234, 234, 230, ${alpha * 0.25})`);
-      glow.addColorStop(1, 'rgba(234, 234, 230, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, 6, 0, Math.PI * 2);
-      ctx.fill();
+      if (dark) {
+        const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 6);
+        glow.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.9})`);
+        glow.addColorStop(0.45, `rgba(234, 234, 230, ${alpha * 0.25})`);
+        glow.addColorStop(1, 'rgba(234, 234, 230, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-      ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15)})`;
+      ctx.fillStyle = `rgba(${rgbCore}, ${Math.min(1, alpha * 1.15)})`;
       ctx.beginPath();
       ctx.arc(c.x, c.y, 1.15, 0, Math.PI * 2);
       ctx.fill();
@@ -245,6 +254,8 @@ function initStarfield(canvas: HTMLCanvasElement) {
     },
     { passive: true },
   );
+
+  window.addEventListener('mq-theme-change', () => draw(0));
 
   let resizeTimer = 0;
   window.addEventListener(

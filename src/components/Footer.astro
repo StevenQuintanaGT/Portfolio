@@ -14,7 +14,8 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <img class="footer-signature" src="/brand/signature.svg" alt="msquintana" width="480" height="110" />
+      <img class="footer-signature sig-light" src="/brand/signature-light.svg" alt="msquintana" width="480" height="110" />
+      <img class="footer-signature sig-dark" src="/brand/signature.svg" alt="msquintana" width="480" height="110" />
       <p class="footer-copy">© {year} {site.name}</p>
     </div>
     <p class="footer-meta">{t('footer.built')}</p>
@@ -58,6 +59,18 @@ const year = new Date().getFullYear();
     display: block;
     width: auto;
     height: 22px;
+  }
+
+  .sig-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .sig-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .sig-dark {
+    display: block;
   }
 
   .footer-copy {

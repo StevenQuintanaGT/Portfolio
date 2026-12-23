@@ -1,28 +1,37 @@
 # Paleta — msquintana.com
 
-Paleta monocromática **Atlas Técnico (Modo Espacio)** y **Obsidiana y Luz Estelar** de la identidad **Ligadura Editorial SQ**. Los valores del sitio viven en [`src/styles/global.css`](src/styles/global.css).
+Sistema monocromático dual **Atlas Técnico** + **Ligadura Editorial SQ**: **Modo Monografía** (claro editorial en papel marfil, principal) y **Modo Observatorio** (oscuro espacial en `#000000`, seleccionable mediante el switch `☾ / ☀` en la barra de navegación). Los valores del sitio viven en [`src/styles/global.css`](src/styles/global.css).
 
-## Fondos y superficies (Modo Espacio)
-
-| Rol | Variable (sitio) | Token de marca | Color | Uso |
-| --- | --- | --- | --- | --- |
-| Fondo principal | `--bg-primary` | `--mq-bg` | `#000000` | Fondo negro puro de página y lienzo estelar |
-| Superficie | `--bg-surface` | `--mq-surface` | `#0C0C0D` (`#0A0A0C`) | Bloques de código, metadatos técnicos y paneles mínimos |
-| Superficie hover | `--bg-surface-hover` | — | `rgba(255, 255, 255, 0.04)` | Realce sutil al pasar el cursor en filas y botones |
-| Superficie secundaria | — | `--mq-surface-2` | `#141418` | Elevación sutil en recursos de marca y badges |
-| Borde sutil | `--border-subtle` | — | `rgba(255, 255, 255, 0.14)` | Líneas `1px` editoriales, separadores `+ ─── +` y divisores |
-| Borde fuerte | `--border-strong` | `--mq-border` | `rgba(255, 255, 255, 0.30)` (`#26262C`) | Bordes de énfasis, botones activos y foco |
-
-## Texto y acento
+## Modo Monografía — Principal (`:root`)
 
 | Rol | Variable (sitio) | Token de marca | Color | Uso |
 | --- | --- | --- | --- | --- |
-| Texto principal | `--text-primary` | `--mq-text` | `#EAEAE6` (`#F4F4F5`) | Blanco hueso cálido para títulos y párrafos (evita fatiga visual) |
-| Texto secundario | `--text-secondary` | `--mq-text-muted` | `#A6A6A2` (`#8E8E98`) | Gris lunar de alto contraste (~8.5:1) para descripciones y subtítulos |
-| Texto atenuado | `--text-muted` | `--mq-text-subtle` | `#6E6E6A` (`#52525B`) | Índices (`01`–`04`), metadatos decorativos y cruces `+` |
-| Acento único | `--accent` | `--mq-text-strong` | `#FFFFFF` | Blanco puro exclusivo para estados activos, hover y foco |
+| Fondo principal | `--bg-primary` | `--mq-light-bg` | `#F8F7F4` (`#FAFAFA`) | Papel editorial marfil cálido |
+| Superficie | `--bg-surface` | `--mq-light-surface` | `#FFFFFF` | Tarjetas de proyectos, menú móvil y paneles |
+| Superficie secundaria | `--bg-surface-muted` | — | `#F1EFEA` | Escenarios visuales de proyectos |
+| Superficie código | `--bg-code` | — | `#141416` | Bloques de código (Shiki `min-dark`) con alto contraste |
+| Borde sutil | `--border-subtle` | `--mq-light-border` | `rgba(17, 17, 19, 0.13)` | Líneas `1px` editoriales y separadores `+ ─── +` |
+| Borde fuerte | `--border-strong` | — | `rgba(17, 17, 19, 0.30)` | Bordes activos, botones y foco |
+| Texto principal | `--text-primary` | `--mq-light-ink` | `#141416` (`#09090B`) | Tinta grafito profunda para títulos y párrafos |
+| Texto secundario | `--text-secondary` | `--mq-light-muted` | `#525250` | Descripciones y subtítulos (~7.4:1 WCAG AAA) |
+| Texto atenuado | `--text-muted` | `--mq-light-subtle` | `#767570` | Metadatos, índices y cruces `+` (~4.6:1 WCAG AA) |
+| Acento único | `--accent` | `--mq-light-ink` | `#09090B` | Tinta obsidiana pura para hover, foco y botón sólido |
 
-> **Regla cromática:** cero neones, cero degradados de color saturado y cero estética de terminal con colores fluorescentes. La jerarquía se construye únicamente con tipografía, contraste luminoso y líneas `1px`.
+## Modo Observatorio — Alternativo (`:root[data-theme='dark']`)
+
+| Rol | Variable (sitio) | Token de marca | Color | Uso |
+| --- | --- | --- | --- | --- |
+| Fondo principal | `--bg-primary` | `--mq-bg` | `#000000` | Negro puro con campo estelar y cometas |
+| Superficie | `--bg-surface` | `--mq-surface` | `#0C0C0D` (`#0A0A0C`) | Tarjetas, menú móvil y bloques de código |
+| Superficie secundaria | `--bg-surface-muted` | `--mq-surface-2` | `#111113` (`#141418`) | Elevación sutil y paneles técnicos |
+| Borde sutil | `--border-subtle` | — | `rgba(255, 255, 255, 0.15)` | Líneas `1px` y separadores `+ ─── +` |
+| Borde fuerte | `--border-strong` | `--mq-border` | `rgba(255, 255, 255, 0.32)` | Bordes de énfasis, flechas y foco |
+| Texto principal | `--text-primary` | `--mq-text` | `#EAEAE6` (`#F4F4F5`) | Blanco hueso cálido para evitar fatiga visual |
+| Texto secundario | `--text-secondary` | `--mq-text-muted` | `#A6A6A2` | Gris lunar de alto contraste (~8.4:1 WCAG AAA) |
+| Texto atenuado | `--text-muted` | `--mq-text-subtle` | `#82827D` | Metadatos e índices (~5.5:1 WCAG AA) |
+| Acento único | `--accent` | `--mq-text-strong` | `#FFFFFF` | Blanco puro para estados activos y hover |
+
+> **Regla cromática:** cero neones, cero degradados de color saturado y cero estética comercial. La jerarquía se construye con tipografía editorial, contraste luminoso y líneas `1px`.
 
 ## Semánticos sobrios (solo estados de UI / callouts)
 
@@ -39,14 +48,3 @@ Paleta monocromática **Atlas Técnico (Modo Espacio)** y **Obsidiana y Luz Este
 | Títulos / Display editorial | `--font-serif` | `'Newsreader', Georgia, serif` |
 | Texto de lectura y UI | `--font-sans` | `'Inter', system-ui, -apple-system, sans-serif` |
 | Índices, etiquetas, fechas y código | `--font-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace` |
-
-## Sobre fondo claro (CV, documentos y PDF)
-
-| Rol | Token de marca | Color |
-| --- | --- | --- |
-| Fondo claro | `--mq-light-bg` | `#FAFAFA` |
-| Superficie clara | `--mq-light-surface` | `#FFFFFF` |
-| Borde claro | `--mq-light-border` | `#E4E4E7` |
-| Texto tinta | `--mq-light-ink` | `#09090B` |
-| Texto secundario | `--mq-light-muted` | `#52525B` |
-| Texto atenuado | `--mq-light-subtle` | `#A1A1AA` |
