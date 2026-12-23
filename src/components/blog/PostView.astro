@@ -35,7 +35,7 @@ const olderPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allP
   canonical={postUrl(post.data.lang, post)}
   alternates={{ [post.data.lang]: postUrl(post.data.lang, post) }}
   ogType="article"
-  ogImage={`/og/blog/${post.id}.png`}
+  ogImage={`/og/blog/${post.id}.png?v=2`}
   contentLang={post.data.lang}
   published={date}
   modified={updated}
