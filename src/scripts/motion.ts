@@ -2,22 +2,72 @@ const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)
 const allowsMotion = () => prefersMotion.matches;
 
 function setupReveals() {
-  if (!('IntersectionObserver' in window)) return;
+  const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  if (!elements.length || !allowsMotion() || !('IntersectionObserver' in window)) return;
+
+  const pending = new Set<HTMLElement>();
+  const vh = window.innerHeight;
+
+  // Arm ONLY elements strictly below the viewport edge (0px visible) so nothing visible ever blinks
+  for (const el of elements) {
+    if (el.getBoundingClientRect().top >= vh) {
+      el.dataset.revealState = 'pending';
+      pending.add(el);
+    }
+  }
+
+  if (!pending.size) return;
+
+  // Force one layout flush so the initial pending state (transition: none) commits before observing
+  void document.body.offsetHeight;
+
+  const revealElement = (el: HTMLElement, delayMs: number, observer: IntersectionObserver) => {
+    if (!pending.has(el)) return;
+    pending.delete(el);
+    observer.unobserve(el);
+    if (delayMs > 0) {
+      el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+    } else {
+      el.style.removeProperty('--reveal-delay');
+    }
+    el.dataset.revealState = 'visible';
+  };
 
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (allowsMotion() && !target.matches(':focus-within')) {
-          target.classList.add('is-revealed');
-        }
-      }
+      const toShow = entries
+        .filter((entry) => entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+      toShow.forEach((entry, index) => {
+        revealElement(entry.target as HTMLElement, Math.min(index * 55, 220), observer);
+      });
     },
-    { rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0.01, rootMargin: '0px 0px -20px 0px' },
   );
 
-  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+  for (const el of pending) observer.observe(el);
+
+  // Safety sweep on anchor jumps or rapid scroll so nothing ever stays stuck hidden
+  const revealAboveFold = () => {
+    const limit = window.innerHeight + 24;
+    for (const el of Array.from(pending)) {
+      if (el.getBoundingClientRect().top <= limit) {
+        revealElement(el, 0, observer);
+      }
+    }
+  };
+
+  window.addEventListener('hashchange', () => requestAnimationFrame(revealAboveFold));
+
+  prefersMotion.addEventListener('change', () => {
+    if (!allowsMotion()) {
+      for (const el of Array.from(pending)) {
+        revealElement(el, 0, observer);
+      }
+      observer.disconnect();
+    }
+  });
 }
 
 function setupActiveNav() {

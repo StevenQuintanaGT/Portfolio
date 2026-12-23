@@ -223,22 +223,28 @@ a:hover {
   }
 
   .rise {
-    animation: atlas-rise 0.62s var(--ease-out) calc(var(--i, 0) * 75ms) backwards;
+    animation: atlas-rise 0.56s var(--ease-out) calc(var(--i, 0) * 65ms) backwards;
   }
 
-  [data-reveal].is-revealed:not(:focus-within) {
-    animation: atlas-reveal 0.55s var(--ease-out) var(--reveal-delay, 0ms) backwards;
+  [data-reveal] {
+    transition:
+      opacity 0.5s var(--ease-out) var(--reveal-delay, 0ms),
+      transform 0.56s var(--ease-out) var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal][data-reveal-state='pending'] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: none;
+  }
+
+  [data-reveal][data-reveal-state='visible'] {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @keyframes atlas-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-@keyframes atlas-reveal {
   from {
     opacity: 0;
     transform: translateY(10px);

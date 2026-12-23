@@ -58,14 +58,14 @@ const t = useTranslations(lang);
 
 <style>
   .hero {
-    padding-block: clamp(44px, 6.8vw, 86px) clamp(44px, 6vw, 76px);
+    padding-block: clamp(20px, 5vw, 86px) clamp(40px, 6vw, 76px);
     overflow-x: clip;
   }
 
   .hero-grid {
     display: grid;
     align-items: center;
-    gap: clamp(32px, 4.5vw, 48px);
+    gap: clamp(18px, 4vw, 48px);
   }
 
   @media (min-width: 840px) {
@@ -186,13 +186,23 @@ const t = useTranslations(lang);
   }
 
   .hero-visual {
+    order: -1;
     display: flex;
     justify-content: center;
   }
 
+  .hero-visual :global(.bh-atlas) {
+    max-width: clamp(175px, 48vw, 220px);
+  }
+
   @media (min-width: 840px) {
     .hero-visual {
+      order: 0;
       justify-content: flex-end;
+    }
+
+    .hero-visual :global(.bh-atlas) {
+      max-width: 415px;
     }
   }
 </style>
